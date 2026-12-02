@@ -1,0 +1,1136 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Representantes Comerciais × Reforma Tributária</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400;1,9..144,900&family=Archivo:wght@400;500;600;700;900&display=swap">
+<style>
+/* ================= PLACAR EDITORIAL HMP =================
+   Layout: palco fixo 1920×1080 escalado ao viewport; um pensamento por slide;
+   placares gigantes em Archivo 900; manchetes editoriais em Fraunces. */
+:root{
+  --bg:#FBFAF6;            /* papel quente (fundo) */
+  --panel:#FFFFFF;          /* cartão/infográfico */
+  --panel-2:#F2EFE6;        /* painel rebaixado */
+  --ink:#15241C;            /* tinta verde-preta */
+  --muted:#5C6B61;          /* secundário */
+  --accent:#C8921E;         /* âmbar escurecido p/ texto sobre branco */
+  --marker:#FFD95E;         /* marca-texto amarelo (highlights) */
+  --cream:#F4EDDC;          /* cartão creme (lei, ementa) */
+  --serie-b:#C8921E;
+  --serie-a:#2E77B8;
+  --risk:#C0462F;
+  --line:rgba(21,36,28,.14);
+  --display:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"Archivo","Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:var(--bg);color:var(--ink);font-family:var(--sans);
+  overflow:hidden;color-scheme:light;
+}
+::selection{background:var(--marker);color:var(--ink)}
+
+/* ---------- palco 16:9 ---------- */
+#stage{position:fixed;left:50%;top:50%;width:1920px;height:1080px;
+  transform:translate(-50%,-50%) scale(var(--zoom,1));transform-origin:center}
+.slide{position:absolute;inset:0;padding:110px 140px 130px;display:none;flex-direction:column}
+.slide.on{display:flex;animation:enter .45s cubic-bezier(.16,1,.3,1) both}
+@keyframes enter{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slide.on{animation:none}}
+
+/* ---------- moldura constante ---------- */
+.frame{position:absolute;left:140px;right:140px;bottom:56px;display:flex;align-items:baseline;
+  justify-content:space-between;border-top:1px solid var(--line);padding-top:18px;
+  font-size:20px;color:var(--muted);letter-spacing:.02em}
+.frame b{color:var(--ink);font-weight:600}
+.frame .n{font-variant-numeric:tabular-nums;color:var(--muted)}
+#bar{position:absolute;left:0;bottom:0;height:6px;background:var(--accent);width:0;transition:width .4s ease}
+@media (prefers-reduced-motion:reduce){#bar{transition:none}}
+
+/* ---------- tipografia ---------- */
+h1,h2{font-family:var(--display);font-weight:900;line-height:1.02;text-wrap:balance;letter-spacing:-.015em}
+.manchete{font-size:118px;max-width:1500px}
+.manchete em{font-style:italic;color:var(--accent)}
+.placar{font-family:var(--sans);font-weight:900;letter-spacing:-.03em;line-height:.9;
+  font-variant-numeric:tabular-nums;color:var(--accent)}
+.sub{font-size:34px;color:var(--muted);max-width:1180px;line-height:1.45;margin-top:34px}
+.sub b{color:var(--ink);font-weight:600}
+.marca,.sub b.marca{background:var(--marker);color:var(--ink);padding:1px 10px 3px;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.fonte{font-size:19px;color:var(--muted);letter-spacing:.01em}
+.selo{display:inline-block;border:1.5px solid var(--muted);border-radius:4px;color:var(--muted);
+  font-size:17px;font-weight:600;letter-spacing:.14em;padding:5px 12px;transform:rotate(-1.2deg)}
+
+/* ---------- blocos utilitários ---------- */
+.painel{background:var(--panel);border:1px solid var(--line);box-shadow:0 12px 34px rgba(21,36,28,.08);border-radius:14px;padding:44px}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+table{border-collapse:collapse;width:100%;font-size:27px}
+th{font-family:var(--sans);font-weight:700;text-align:left;color:var(--muted);font-size:21px;
+  letter-spacing:.06em;text-transform:uppercase;padding:0 26px 16px 0}
+td{border-top:1px solid var(--line);padding:20px 26px 20px 0;vertical-align:top;line-height:1.35}
+td b{color:var(--accent);font-weight:700}
+.num{font-variant-numeric:tabular-nums}
+
+svg text{font-family:var(--sans)}
+.eixo{stroke:var(--line);stroke-width:1}
+.lbl{fill:var(--muted);font-size:20px}
+.lbl-forte{fill:var(--ink);font-size:22px;font-weight:600}
+
+kbd{font-family:var(--sans);border:1px solid var(--line);border-radius:6px;padding:2px 10px;font-size:18px;color:var(--muted)}
+
+/* ---------- mural de recortes (sporafora) ---------- */
+.recorte{background:#FFFFFF;border:1px solid var(--line);border-radius:6px;padding:26px 30px;box-shadow:0 14px 36px rgba(21,36,28,.12);display:flex;flex-direction:column}
+.recorte:nth-child(1){transform:rotate(-1.2deg)}.recorte:nth-child(2){transform:rotate(.8deg)}
+.recorte:nth-child(3){transform:rotate(.8deg)}.recorte:nth-child(4){transform:rotate(-1.2deg)}
+.recorte .veic{font-family:var(--sans);font-weight:900;font-size:16px;letter-spacing:.2em;color:var(--ink);border-bottom:2px solid var(--ink);padding-bottom:9px}
+.recorte .veic span{display:block;font-weight:600;letter-spacing:.04em;color:var(--muted);font-size:16px;margin-top:5px}
+.recorte h3{font-family:var(--display);font-weight:600;font-size:27px;line-height:1.25;margin-top:16px}
+.recorte p{font-size:21px;line-height:1.4;color:var(--muted);margin-top:12px}
+.recorte p b{color:var(--ink);font-weight:600}
+.hl{background:var(--marker);color:var(--ink);padding:0 6px;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.ancora{background:#FFFFFF;border:3px solid var(--accent);border-radius:8px;padding:34px 38px;box-shadow:0 14px 36px rgba(21,36,28,.12)}
+
+/* ---------- calculadora (scalc) ---------- */
+.ctl{appearance:none;-webkit-appearance:none;width:100%;height:10px;border-radius:6px;margin-top:9px;
+  background:linear-gradient(90deg,var(--accent) var(--p,50%),rgba(21,36,28,.14) var(--p,50%));outline-offset:4px}
+.ctl::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:34px;height:34px;border-radius:50%;
+  background:#FFFFFF;border:5px solid var(--accent);cursor:pointer;box-shadow:0 2px 6px rgba(21,36,28,.25)}
+.chip{font-family:var(--sans);font-size:17.5px;font-weight:700;color:var(--ink);background:none;
+  border:1.5px solid var(--line);border-radius:999px;padding:6px 13px;cursor:pointer;white-space:nowrap}
+.chip.on,.chip:hover{border-color:var(--accent);color:var(--accent)}
+.grp{display:flex;flex-direction:column;height:100%;justify-content:flex-end;z-index:1}
+.bars{display:flex;gap:18px;align-items:flex-end;height:100%}
+.bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;position:relative}
+.bar i{display:block;border-radius:8px 8px 0 0;transition:height .45s cubic-bezier(.16,1,.3,1)}
+.b-des i{background:#2E77B8}
+.b-cus i{background:var(--accent)}
+.bar .v{position:absolute;left:50%;transform:translateX(-50%);font-size:21px;font-weight:800;color:var(--ink);white-space:nowrap}
+.leg .t{font-size:25px;font-weight:800}
+.leg .c{font-size:21px;color:#2E77B8;margin-top:4px}
+.leg .e{font-size:22px;color:var(--muted);margin-top:4px}
+.leg .e b{font-size:30px;color:var(--accent);font-weight:900;margin-left:8px}
+.sw{display:inline-block;width:20px;height:20px;border-radius:5px;vertical-align:-3px;margin-right:8px}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body data-palette="#C8921E,#2E77B8">
+<div id="stage">
+
+<!-- 1 · CAPA ================================================ -->
+<section class="slide" id="s1" style="background:linear-gradient(100deg, rgba(251,250,246,.97) 42%, rgba(251,250,246,.88) 66%, rgba(251,250,246,.45)), url('img/capa.jpg') right center/cover no-repeat">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <img src="img/hmp-logo.png" alt="HMP Advocacia — Hertel, Manske, Pacher" style="height:176px">
+    <p class="fonte" style="font-size:22px;letter-spacing:.26em;color:var(--accent);font-weight:800">WORKSHOP · QUARTA · 02 DEZ 2026</p>
+  </div>
+  <div style="flex:1;display:flex;flex-direction:column;justify-content:center">
+    <h1 style="font-family:var(--sans);font-weight:900;font-size:108px;line-height:1.04;letter-spacing:-.015em;max-width:1280px">Representantes comerciais <span style="color:var(--accent)">×</span> Reforma Tributária</h1>
+    <div style="width:150px;height:7px;background:var(--accent);border-radius:4px;margin-top:40px"></div>
+    <p class="sub" style="margin-top:34px;font-size:32px;max-width:1180px">Comissões, contratos e a estratégia comercial de 2027 — <b class="marca" style="padding:2px 8px;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone">o que muda na conta</b> entre a sua empresa e quem vende por ela.</p>
+    <p style="margin-top:66px;font-size:30px"><b style="font-weight:800">Gustavo Pacher</b>
+      <span style="color:var(--muted)"> · HMP Advocacia</span></p>
+  </div>
+  <p class="fonte">Navegue com <kbd>→</kbd> <kbd>←</kbd> · <kbd>F</kbd> tela cheia</p>
+</section>
+
+<!-- 2 · A LEI DE 1965 ======================================= -->
+<section class="slide" id="slei">
+  <h2 style="font-size:56px">Antes da Reforma, essa conversa começa <em style="font-family:var(--display);font-style:italic;color:var(--accent)">em 1965.</em></h2>
+  <div style="flex:1;display:flex;flex-direction:column;justify-content:center;margin-top:20px">
+    <div style="background:var(--cream);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:46px 60px;box-shadow:0 14px 36px rgba(21,36,28,.12)">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:18px">
+        <p style="font-family:var(--sans);font-weight:900;font-size:40px;letter-spacing:-.02em">Lei nº 4.886, de 9 de dezembro de 1965</p>
+        <p style="font-size:21px;color:#4A5C50">art. 32 — redação da Lei 8.420/1992</p>
+      </div>
+      <p style="font-family:var(--display);font-size:30px;line-height:1.5;margin-top:30px"><b style="font-family:var(--sans);font-weight:900">§4º</b> — "As comissões deverão ser calculadas pelo <span style="background:var(--marker);padding:0 6px;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone">valor total das mercadorias</span>."</p>
+      <p style="font-family:var(--display);font-size:30px;line-height:1.5;margin-top:24px"><b style="font-family:var(--sans);font-weight:900">§7º</b> — "São vedadas na representação comercial alterações que impliquem, <span style="background:var(--marker);padding:0 6px;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone">direta ou indiretamente</span>, a diminuição da <span style="background:var(--marker);padding:0 6px;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone">média dos resultados auferidos pelo representante nos últimos seis meses</span> de vigência."</p>
+    </div>
+  </div>
+  <p class="sub" style="font-size:26px;margin-top:22px;max-width:1640px">É o contrato de <b>785 mil</b> representantes registrados no país — <b>~35 mil em Santa Catarina</b>.</p>
+  <p class="fonte" style="margin-top:8px">Confere/Cores via Core-AL (mar/2026) · estimativa citada na ALESC · texto legal: planalto.gov.br</p>
+</section>
+
+<!-- 3 · O STJ JÁ RESPONDEU ================================== -->
+<section class="slide" id="sstj">
+  <h2 style="font-size:60px">O STJ já respondeu. <em style="font-family:var(--display);font-style:italic;color:var(--accent)">Mais de uma vez.</em></h2>
+  <div class="painel" style="margin-top:30px;padding:20px 44px">
+    <table style="font-size:24px">
+      <tr><td style="width:150px;padding-right:20px"><span class="placar" style="font-size:44px">2010</span></td><td><b>REsp 756.115/MG (4ª Turma, por maioria)</b> — o IPI não pode ser abatido da base da comissão.</td></tr>
+      <tr><td style="width:150px;padding-right:20px"><span class="placar" style="font-size:44px">2013</span></td><td><b>REsp 1.162.985/RS (3ª Turma, Min. Nancy Andrighi)</b> — a base é o valor final da nota fiscal, com IPI e ICMS.</td></tr>
+      <tr><td style="width:150px;padding-right:20px"><span class="placar" style="font-size:44px">2023</span></td><td><b>REsp 2.034.962/RS (3ª Turma)</b> — o §4º é norma cogente: não se afasta por acordo nem pelo silêncio do representante.</td></tr>
+      <tr><td style="width:150px;padding-right:20px"><span class="placar" style="font-size:44px">2024</span></td><td><b>AgInt no AREsp 2.525.647/RS (4ª Turma)</b> — &ldquo;é inválida a exclusão do IPI e do ICMS da base de cálculo&rdquo;.</td></tr>
+      <tr><td style="width:150px;padding-right:20px"><span class="placar" style="font-size:44px">2025</span></td><td><b>REsp 2.155.783/PR (3ª Turma)</b> — base é o valor bruto da nota, com tributos e encargos; diferenças com reflexos na rescisão.</td></tr>
+    </table>
+  </div>
+  <p class="sub" style="margin-top:26px;font-size:28px;max-width:1640px"><b>As duas Turmas de direito privado, na mesma direção, por quinze anos.</b> Comissão se calcula sobre o total — imposto incluído.</p>
+  <p class="fonte" style="margin-top:8px">Repositórios e imprensa especializada (Conjur 24/08/2026 · Migalhas · Legisweb); inteiros teores em conferência — ver FONTES.md</p>
+</section>
+
+<!-- 4 · SANTA CATARINA ====================================== -->
+<section class="slide" id="ssc" style="justify-content:center;padding-bottom:170px">
+  <h2 style="font-size:60px">Aqui em Santa Catarina, <em style="font-family:var(--display);font-style:italic;color:var(--accent)">o roteiro é conhecido.</em></h2>
+  <div class="painel" style="margin-top:36px;border-color:rgba(200,146,30,.45)">
+    <p style="font-size:29px;font-weight:800;color:var(--accent)">TJSC · Apelação 5019965-85.2022.8.24.0039 — 1ª Câmara de Direito Comercial</p>
+    <p class="sub" style="margin-top:14px;font-size:29px;max-width:1500px">Empresa que deixou de pagar comissões integrais → <b>rescisão indireta</b> + comissões devidas + <b>indenização de 1/12</b> + <b>aviso prévio indenizado</b>.</p>
+    <p class="fonte" style="margin-top:12px">Notícia oficial do TJSC, nov/2025.</p>
+  </div>
+  <div class="painel" style="margin-top:26px;padding:34px 44px">
+    <p class="sub" style="margin-top:0;font-size:28px;max-width:1500px">Ementas estaduais — SC, PR e RS — na mesma linha: cláusula de comissão sobre o valor líquido é <b>abusiva</b>, por violar norma de ordem pública.</p>
+    <p class="fonte" style="margin-top:10px">ementas estaduais sem inteiro teor conferido — citar em fala, não como precedente nominal</p>
+  </div>
+  <p class="sub" style="margin-top:28px;font-size:28px;max-width:1640px">E o STJ já mandou incluir <b>até o ICMS</b> na base da indenização do art. 27, 'j' (AgInt no REsp 1.618.035/MG).</p>
+</section>
+
+<!-- 5 · AS DUAS TRAVAS ====================================== -->
+<section class="slide" id="s12" style="background:linear-gradient(rgba(251,250,246,.95), rgba(251,250,246,.88)), url('img/contrato.jpg') center 30%/cover no-repeat">
+  <h2 style="font-size:64px">Antes de mexer em qualquer coisa: a Lei 4.886/65 tem duas travas.</h2>
+  <div class="duas" style="margin-top:44px;flex:1">
+    <div class="painel">
+      <p class="placar" style="font-size:96px">§4º</p>
+      <p style="font-size:30px;font-weight:700;margin-top:10px">Base de cálculo: o "valor total das mercadorias"</p>
+      <p class="sub" style="margin-top:16px;font-size:26px">O STJ lê como <b>a nota com impostos, frete e seguro</b>. Cláusula de base líquida é <b style="color:var(--risk)">nula</b> — mesmo assinada — e quem pagou a menor responde por diferenças de 5 anos + 1/12 + justa causa.</p>
+      <p class="fonte" style="margin-top:22px">REsp 756.115/MG · REsp 1.162.985/RS · REsp 2.155.783/PR (2025)</p>
+    </div>
+    <div class="painel">
+      <p class="placar" style="font-size:96px">§7º</p>
+      <p style="font-size:30px;font-weight:700;margin-top:10px">Irredutibilidade: a média dos últimos 6 meses</p>
+      <p class="sub" style="margin-top:16px;font-size:26px">Nenhuma alteração pode reduzir a média do representante — <b>nem com aditivo assinado</b>. O teste é econômico: vale o resultado, não o nome da cláusula. Distrato + recontratação pior = <b style="color:var(--risk)">simulação</b>.</p>
+      <p class="fonte" style="margin-top:22px">REsp 2.034.962/RS (2023): norma cogente — nem o silêncio do representante a afasta · ementas estaduais SC/PR/RS na mesma linha</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · "POR FORA" — O MURAL DE RECORTES ==================== -->
+<section class="slide" id="sporafora">
+  <h2 style="font-size:58px">A Reforma foi desenhada assim: <em style="font-family:var(--display);font-style:italic;color:var(--accent)">o imposto sai do preço.</em></h2>
+  <div style="display:flex;gap:44px;margin-top:34px;flex:1;min-height:0;align-items:center">
+    <div class="ancora" style="width:560px;flex:none">
+      <p style="font-family:var(--sans);font-weight:900;font-size:17px;letter-spacing:.2em;color:var(--accent)">LC 214/2025 · ART. 12, § 2º, I</p>
+      <p style="font-family:var(--display);font-size:34px;line-height:1.4;margin-top:22px;color:var(--ink)">&ldquo;<span class="hl">Não integram a base</span> de cálculo do IBS e da CBS: I &mdash; o montante do IBS e da CBS incidentes sobre a operação&rdquo;</p>
+      <p class="fonte" style="margin-top:22px;font-size:20px">Lei Complementar 214/2025 &mdash; texto oficial, planalto.gov.br</p>
+    </div>
+    <div style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:34px 32px">
+      <div class="recorte">
+        <div class="veic">MINISTÉRIO DA FAZENDA<span>Perguntas e Respostas &mdash; Reforma Tributária</span></div>
+        <h3>&ldquo;A CBS e o IBS terão […] cobrança &lsquo;<span class="hl">por fora</span>&rsquo;.&rdquo;</h3>
+      </div>
+      <div class="recorte">
+        <div class="veic">SENADO FEDERAL<span>Boletim Legislativo</span></div>
+        <h3>As alíquotas &ldquo;incidirão &lsquo;<span class="hl">por fora</span>&rsquo;&rdquo;</h3>
+        <p>Não integram a própria base nem incidem uma sobre a outra.</p>
+      </div>
+      <div class="recorte">
+        <div class="veic">BAND<span>2026</span></div>
+        <h3>Governo publica regras para novo imposto sobre o consumo a partir de 2027</h3>
+        <p>O valor da CBS &ldquo;calculado <span class="hl">por fora</span>&rdquo;, destacado na nota fiscal (Decreto 12.955/2026).</p>
+      </div>
+      <div class="recorte">
+        <div class="veic">O POVO<span>03/08/2026</span></div>
+        <h3>Emissão de notas fiscais com CBS e IBS começa nesta segunda-feira</h3>
+        <p>Os campos novos já estão na NF-e e na NFC-e.</p>
+      </div>
+    </div>
+  </div>
+  <p class="sub" style="margin-top:20px;font-size:28px;max-width:1640px">Não é interpretação: é o desenho da lei &mdash; e já está na nota desde agosto. <b>A pergunta que sobra é contratual: a comissão acompanha o quê?</b></p>
+  <p class="fonte" style="margin-top:8px">gov.br/fazenda · senado.leg.br · band.com.br · opovo.com.br — links em FONTES.md</p>
+</section>
+
+<!-- 7 · POR DENTRO → POR FORA (+ escada 2029–33) ============ -->
+<section class="slide" id="s4">
+  <h2 style="font-size:64px">O imposto sai de dentro do preço — e aparece na frente de todo mundo.</h2>
+  <div class="painel" style="margin-top:44px">
+    <svg viewBox="0 0 1560 360" style="width:100%;display:block" role="img" aria-label="Comparação da nota fiscal hoje e em 2033">
+      <!-- HOJE -->
+      <text x="0" y="48" class="lbl-forte">HOJE</text>
+      <text x="0" y="78" class="lbl">imposto embutido no preço</text>
+      <rect x="260" y="24" width="996" height="64" rx="5" fill="#E8E3D4"/>
+      <rect x="260" y="24" width="736" height="64" rx="5" fill="#2E77B8"/>
+      <text x="278" y="65" fill="#FFFFFF" font-size="24" font-weight="700">mercadoria R$ 100</text>
+      <text x="1012" y="65" fill="var(--ink)" font-size="24">+ R$ 35,60 por dentro</text>
+      <text x="1276" y="65" class="lbl-forte" font-size="28">nota R$ 135,60</text>
+      <!-- 2033 -->
+      <text x="0" y="208" class="lbl-forte">2033</text>
+      <text x="0" y="238" class="lbl">IVA destacado "por fora"</text>
+      <rect x="260" y="184" width="766" height="64" rx="5" fill="#2E77B8"/>
+      <rect x="1030" y="184" width="226" height="64" rx="5" fill="#FFD95E"/>
+      <text x="278" y="225" fill="#FFFFFF" font-size="24" font-weight="700">mercadoria R$ 100</text>
+      <text x="1048" y="225" fill="#15241C" font-size="24" font-weight="700">IVA R$ 30</text>
+      <text x="1276" y="225" class="lbl-forte" font-size="28">nota R$ 130,00</text>
+      <line x1="260" y1="300" x2="1256" y2="300" class="eixo"/>
+      <text x="260" y="336" class="lbl">LC 214/2025, art. 12, §2º, I — IBS e CBS não integram a própria base. Premissas: CBS 11,3% + IBS 18,7% (estimativas em discussão).</text>
+    </svg>
+  </div>
+  <p class="sub" style="margin-top:40px">E aí volta uma pergunta que o STJ tinha dado por encerrada: <b>a comissão de 5% incide sobre R$ 130 — ou sobre R$ 100?</b> E a zona de dúvida cresce um degrau por ano: CBS em 2027, ICMS descendo de 2029 a 2032 — até <b>2033, quando todo o tributo da nota estará em jogo</b>.</p>
+</section>
+
+<!-- 8 · O PLACAR +21% ======================================= -->
+<section class="slide" id="s6">
+  <div style="display:flex;gap:70px;align-items:stretch;flex:1">
+    <div style="width:610px;flex:none;display:flex;flex-direction:column;justify-content:center">
+      <p class="placar" style="font-size:200px">+21%</p>
+      <h2 style="font-size:50px;margin-top:10px">na comissão, sem uma venda a mais.</h2>
+      <p class="sub" style="font-size:28px;margin-top:26px">Comissão de 5% sobre o total da nota, por R$ 100 de mercadoria: <b class="num">R$ 5,38 → R$ 6,50</b> até 2033, em empresas de carga baixa.<br><br>Quem já paga ICMS cheio <b>não sobe</b> — cai 4%.</p>
+    </div>
+    <div class="painel" style="flex:1;display:flex;flex-direction:column;justify-content:center">
+      <svg viewBox="0 0 860 560" style="width:100%" role="img" aria-label="Evolução da comissão por R$ 100 de mercadoria, perfis A e B, de hoje a 2033">
+        <!-- grade: y 5.00–7.00 → px: y = 480 - (v-5)*215 -->
+        <g>
+          <line x1="90" y1="50"  x2="820" y2="50"  class="eixo"/><text x="20" y="56"  class="lbl num">R$ 7,00</text>
+          <line x1="90" y1="157" x2="820" y2="157" class="eixo"/><text x="20" y="163" class="lbl num">R$ 6,50</text>
+          <line x1="90" y1="265" x2="820" y2="265" class="eixo"/><text x="20" y="271" class="lbl num">R$ 6,00</text>
+          <line x1="90" y1="372" x2="820" y2="372" class="eixo"/><text x="20" y="378" class="lbl num">R$ 5,50</text>
+          <line x1="90" y1="480" x2="820" y2="480" class="eixo"/><text x="20" y="486" class="lbl num">R$ 5,00</text>
+        </g>
+        <!-- x: hoje,27-28,29,30,31,32,33 → 120,230,340,450,560,670,780 -->
+        <g class="lbl" text-anchor="middle">
+          <text x="120" y="520">hoje</text><text x="230" y="520">27–28</text><text x="340" y="520">2029</text>
+          <text x="450" y="520">2030</text><text x="560" y="520">2031</text><text x="670" y="520">2032</text><text x="780" y="520">2033</text>
+        </g>
+        <!-- Perfil A: 6.78 6.59 6.56 6.54 6.52 6.51 6.50 -->
+        <polyline points="120,97 230,138 340,145 450,149 560,153 670,155 780,157"
+          fill="none" stroke="#2E77B8" stroke-width="5" stroke-linecap="round"/>
+        <!-- Perfil B: 5.38 5.94 5.99 6.05 6.10 6.16 6.50 -->
+        <polyline points="120,398 230,278 340,267 450,254 560,244 670,231 780,157"
+          fill="none" stroke="#C8921E" stroke-width="5" stroke-linecap="round"/>
+        <g>
+          <circle cx="120" cy="97" r="9" fill="#2E77B8" stroke="#FFFFFF" stroke-width="2"/>
+          <circle cx="780" cy="157" r="9" fill="#2E77B8" stroke="#FFFFFF" stroke-width="2"/>
+          <circle cx="120" cy="398" r="9" fill="#C8921E" stroke="#FFFFFF" stroke-width="2"/>
+          <circle cx="780" cy="157" r="9" fill="#C8921E" stroke="#FFFFFF" stroke-width="2"/>
+        </g>
+        <text x="150" y="88" fill="#2E77B8" font-size="23" font-weight="700">Perfil A · ICMS cheio — R$ 6,78 → 6,50 (−4%)</text>
+        <text x="150" y="430" fill="#C8921E" font-size="23" font-weight="700">Perfil B · carga baixa — R$ 5,38 → 6,50 (+21%)</text>
+      </svg>
+      <p class="fonte" style="margin-top:18px">Estimativa HMP (cartilha, out/2026). Premissas: CBS 11,3% · IBS 18,7% · preço líquido estável. Alíquotas sujeitas ao Senado.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 9 · MEXER SOZINHO ======================================= -->
+<section class="slide" id="srisco" style="justify-content:center;padding-bottom:170px">
+  <h2 style="font-size:60px">Mexer sozinho é loteria — <em style="font-family:var(--display);font-style:italic;color:var(--accent)">para os dois lados.</em></h2>
+  <div class="duas" style="margin-top:40px;flex:1">
+    <div class="painel" style="border-color:rgba(192,70,47,.5);padding:30px 36px">
+      <p style="font-size:30px;font-weight:700;color:var(--risk)">Se a empresa corta por conta própria</p>
+      <div style="display:flex;flex-direction:column;gap:22px;margin-top:24px">
+        <div style="display:flex;gap:20px;align-items:center">
+          <svg viewBox="0 0 48 48" style="width:48px;height:48px;flex:none;color:var(--risk)" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="26" r="16"/><path d="M24 16v10l7 4M17 6l-7 6M31 6l7 6"/></svg>
+          <p style="font-size:24px;line-height:1.35">diferenças retroativas de até <b>5 anos</b></p>
+        </div>
+        <div style="display:flex;gap:20px;align-items:center">
+          <svg viewBox="0 0 48 48" style="width:48px;height:48px;flex:none;color:var(--risk)" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="14" width="36" height="21" rx="3"/><circle cx="24" cy="24.5" r="5.5"/><path d="M11 19h.1M37 30h.1"/></svg>
+          <p style="font-size:24px;line-height:1.35"><b>1/12 e aviso prévio</b> calculados sobre a base cheia</p>
+        </div>
+        <div style="display:flex;gap:20px;align-items:center">
+          <svg viewBox="0 0 48 48" style="width:48px;height:48px;flex:none;color:var(--risk)" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 8h14v32H10z"/><path d="M20 24h.1"/><path d="M30 24h12m0 0-5-5m5 5-5 5"/></svg>
+          <p style="font-size:24px;line-height:1.35">risco de <b>rescisão indireta</b> (o caso do TJSC)</p>
+        </div>
+        <div style="display:flex;gap:20px;align-items:center">
+          <svg viewBox="0 0 48 48" style="width:48px;height:48px;flex:none;color:var(--risk)" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6h13l7 7v29H14z"/><path d="M27 6v7h7M19 21h10M19 26h7"/><path d="M28 33l8 8m0-8-8 8"/></svg>
+          <p style="font-size:24px;line-height:1.35">"cláusula assinada não salva": o §4º é cogente — <b>REsp 2.034.962/RS</b></p>
+        </div>
+      </div>
+    </div>
+    <div class="painel" style="border-color:rgba(200,146,30,.45);padding:30px 36px">
+      <p style="font-size:30px;font-weight:700;color:var(--accent)">Mas o silêncio também cobra</p>
+      <div style="display:flex;flex-direction:column;gap:26px;margin-top:24px">
+        <div style="display:flex;gap:20px;align-items:flex-start">
+          <svg viewBox="0 0 48 48" style="width:48px;height:48px;flex:none;color:var(--accent)" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 7h18M15 41h18M17 7c0 9 6 10 7 15-1 5-7 6-7 19M31 7c0 9-6 10-7 15 1 5 7 6 7 19"/></svg>
+          <p class="sub" style="font-size:25px"><i>Supressio</i>: no REsp 1.838.752 (3ª Turma), representante que aceitou percentual menor por mais de <b>20 anos</b> não recebeu diferenças.</p>
+        </div>
+        <div style="display:flex;gap:20px;align-items:flex-start">
+          <svg viewBox="0 0 48 48" style="width:48px;height:48px;flex:none;color:var(--accent)" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 8v30M14 40h20M10 14h28"/><path d="M13 14 8 24m5-10 5 10M35 14l-5 10m5-10 5 10"/><path d="M8 24a5 5 0 0 0 10 0M30 24a5 5 0 0 0 10 0"/></svg>
+          <p class="sub" style="font-size:25px">Distinção: <b>percentual aceito por anos consolida; base líquida, não</b> — porque a base é norma de ordem pública.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="sub" style="margin-top:30px;font-size:34px;max-width:1640px">Unilateral é aposta. <b class="marca">Bilateral e documentado é gestão.</b></p>
+</section>
+
+<!-- 10 · A TESE DA BASE SEM IVA ============================== -->
+<section class="slide" id="s13">
+  <h2 style="font-size:60px">Excluir o IVA da base: a tese que deve ganhar força.</h2>
+  <div class="duas" style="margin-top:26px;flex:1">
+    <div class="painel" style="padding:26px 34px">
+      <p style="font-size:29px;font-weight:700;color:var(--risk)">Por que há receio</p>
+      <table style="margin-top:12px;font-size:23px">
+        <tr><td>O argumento "por fora não é preço" <b>já perdeu</b> no STJ — caso do IPI (REsp 756.115).</td></tr>
+        <tr><td>§4º é norma de ordem pública: cláusula contrária é anulada e recalculada pela base cheia.</td></tr>
+        <tr><td>Se cair: diferenças de 5 anos + correção + 1/12 + justa causa.</td></tr>
+      </table>
+    </div>
+    <div class="painel" style="padding:26px 34px">
+      <p style="font-size:29px;font-weight:700;color:var(--accent)">Por que ela cresce</p>
+      <table style="margin-top:12px;font-size:23px">
+        <tr><td><b>LC 214, art. 12, §2º, I</b>: pela primeira vez a lei separa preço de tributo.</td></tr>
+        <tr><td><b>Split payment</b>: o tributo nunca entra no caixa — fato que não existia no IPI.</td></tr>
+        <tr><td><b>Liminares de SP (set–out/2026)</b>: IBS/CBS fora da base do ICMS — a lógica do Tema 69.</td></tr>
+        <tr><td><b>PLP 16/2025</b> em tramitação reforça: IVA não é preço.</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="painel" style="display:flex;gap:40px;align-items:center;margin-top:26px;border-left:8px solid var(--risk);padding:22px 38px">
+    <div style="flex:none;text-align:center">
+      <svg viewBox="0 0 250 148" style="width:270px" aria-hidden="true">
+        <path d="M33,130 A92,92 0 0 1 79,50.3" fill="none" stroke="#2E77B8" stroke-width="17" stroke-linecap="round"/>
+        <path d="M79,50.3 A92,92 0 0 1 171,50.3" fill="none" stroke="#C8921E" stroke-width="17"/>
+        <path d="M171,50.3 A92,92 0 0 1 217,130" fill="none" stroke="#C0462F" stroke-width="17" stroke-linecap="round"/>
+        <line x1="125" y1="130" x2="183" y2="96" stroke="#15241C" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="125" cy="130" r="9" fill="#15241C"/>
+      </svg>
+      <div style="display:flex;justify-content:space-between;width:270px;margin-top:4px">
+        <span class="fonte" style="font-size:14.5px;color:#2E77B8;font-weight:700">base cheia<br>pactuada</span>
+        <span class="fonte" style="font-size:14.5px;color:var(--accent);font-weight:700">aditivo +<br>gatilho</span>
+        <span class="fonte" style="font-size:14.5px;color:var(--risk);font-weight:700">excluir o<br>IVA hoje</span>
+      </div>
+    </div>
+    <div>
+      <p style="font-size:27px;font-weight:900;color:var(--risk);letter-spacing:.03em">ATENÇÃO — hoje, não é recomendável</p>
+      <p style="font-size:22.5px;margin-top:8px;line-height:1.42">Com a legislação atual da representação (<b>Lei 4.886/65, §4º cogente + STJ</b>), excluir o IVA da base de cálculo <b>não é recomendável</b>: a cláusula nasce nula e o cálculo volta para a base cheia — com até 5 anos de diferenças. É <b>tese</b>, para apetite de risco, caso a caso e documentada — nunca o padrão da carteira. O caminho definitivo é <b>legislativo</b> (mudar o art. 32); até lá, a omissão só transfere a decisão para um juiz, anos depois.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 11 · O PREÇO POR FORA E O CONSUMIDOR ===================== -->
+<section class="slide" id="scdc">
+  <h2 style="font-size:52px">O preço "por fora" vai mexer com a vitrine, a etiqueta <em style="font-family:var(--display);font-style:italic;color:var(--accent)">e o seu contrato.</em></h2>
+  <div style="display:grid;grid-template-columns:45% 1fr;gap:38px;margin-top:22px;flex:1;min-height:0">
+
+    <!-- vitrine desenhada -->
+    <div class="painel" style="padding:18px 24px 14px;display:flex;flex-direction:column">
+      <svg viewBox="0 0 560 452" style="width:100%;flex:1" aria-hidden="true">
+        <!-- toldo listrado -->
+        <rect x="10" y="6" width="540" height="36" rx="5" fill="#C8921E"/>
+        <rect x="55" y="6" width="45" height="36" fill="#F4EDDC"/><rect x="145" y="6" width="45" height="36" fill="#F4EDDC"/><rect x="235" y="6" width="45" height="36" fill="#F4EDDC"/><rect x="325" y="6" width="45" height="36" fill="#F4EDDC"/><rect x="415" y="6" width="45" height="36" fill="#F4EDDC"/><rect x="505" y="6" width="45" height="36" fill="#F4EDDC"/>
+        <circle cx="32.5" cy="42" r="22.5" fill="#C8921E"/><circle cx="77.5" cy="42" r="22.5" fill="#F4EDDC"/><circle cx="122.5" cy="42" r="22.5" fill="#C8921E"/><circle cx="167.5" cy="42" r="22.5" fill="#F4EDDC"/><circle cx="212.5" cy="42" r="22.5" fill="#C8921E"/><circle cx="257.5" cy="42" r="22.5" fill="#F4EDDC"/><circle cx="302.5" cy="42" r="22.5" fill="#C8921E"/><circle cx="347.5" cy="42" r="22.5" fill="#F4EDDC"/><circle cx="392.5" cy="42" r="22.5" fill="#C8921E"/><circle cx="437.5" cy="42" r="22.5" fill="#F4EDDC"/><circle cx="482.5" cy="42" r="22.5" fill="#C8921E"/><circle cx="527.5" cy="42" r="22.5" fill="#F4EDDC"/>
+        <!-- vidro da vitrine -->
+        <rect x="14" y="80" width="532" height="320" rx="8" fill="#F7F5EE" stroke="rgba(21,36,28,.25)" stroke-width="3"/>
+        <!-- sacola (produto) -->
+        <path d="M110 252h120l18 128H92z" fill="#FFFFFF" stroke="#15241C" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M138 252c0-34 64-34 64 0" fill="none" stroke="#15241C" stroke-width="3.5" stroke-linecap="round"/>
+        <!-- etiqueta pendurada -->
+        <line x1="408" y1="82" x2="408" y2="134" stroke="#5C6B61" stroke-width="2.5"/>
+        <rect x="296" y="134" width="224" height="232" rx="12" fill="#FFFFFF" stroke="#C8921E" stroke-width="3.5"/>
+        <circle cx="408" cy="152" r="6" fill="none" stroke="#C8921E" stroke-width="3"/>
+        <text x="408" y="186" text-anchor="middle" font-family="Archivo,Arial" font-size="15" letter-spacing="3" fill="#5C6B61" font-weight="700">PREÇO À VISTA</text>
+        <text x="408" y="232" text-anchor="middle" font-family="Archivo,Arial" font-size="46" font-weight="900" fill="#15241C">R$ 130,00</text>
+        <line x1="318" y1="252" x2="498" y2="252" stroke="rgba(21,36,28,.18)" stroke-width="2"/>
+        <text x="408" y="280" text-anchor="middle" font-family="Archivo,Arial" font-size="17" fill="#5C6B61">já incluído no preço:</text>
+        <rect x="312" y="292" width="192" height="36" rx="4" fill="#FFD95E"/>
+        <text x="408" y="317" text-anchor="middle" font-family="Archivo,Arial" font-size="21" font-weight="800" fill="#15241C">IBS + CBS: R$ 30,00</text>
+        <text x="408" y="350" text-anchor="middle" font-family="Archivo,Arial" font-size="15" fill="#5C6B61">(estimativa · IVA ~30%)</text>
+        <!-- soleira -->
+        <rect x="10" y="400" width="540" height="14" rx="4" fill="#E8E3D4"/>
+      </svg>
+      <p class="fonte" style="margin-top:8px;font-size:17px;text-align:center">A etiqueta segue dizendo o preço cheio — e passa a dizer <b style="color:var(--ink)">quanto dele é imposto</b>.</p>
+    </div>
+
+    <!-- as leis + a nota -->
+    <div style="display:flex;flex-direction:column;gap:16px;min-height:0">
+      <div class="painel" style="padding:18px 26px">
+        <p style="font-size:23px;font-weight:800;color:var(--accent)">CDC, art. 6º, III e art. 31</p>
+        <p class="sub" style="margin-top:4px;font-size:21px">informação clara sobre preço, <b>inclusive tributos</b>.</p>
+      </div>
+      <div class="painel" style="padding:18px 26px">
+        <p style="font-size:23px;font-weight:800;color:var(--accent)">Lei 10.962/2004 + Decreto 5.903/2006</p>
+        <p class="sub" style="margin-top:4px;font-size:21px">preço à vista do consumidor, <b>na etiqueta</b>.</p>
+      </div>
+      <div class="painel" style="padding:18px 26px">
+        <p style="font-size:23px;font-weight:800;color:var(--accent)">Lei 12.741/2012 · "De Olho no Imposto"</p>
+        <p class="sub" style="margin-top:4px;font-size:21px">valor aproximado dos tributos informado ao consumidor, <b>na nota e no painel do estabelecimento</b>.</p>
+      </div>
+      <div style="border:2px dashed var(--accent);border-radius:8px;padding:16px 26px;display:flex;gap:18px;align-items:center">
+        <svg viewBox="0 0 48 48" style="width:44px;height:44px;flex:none;color:var(--accent)" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4h24v36l-4-3-4 3-4-3-4 3-4-3-4 3z"/><path d="M18 14h12M18 20h12M18 26h8"/></svg>
+        <p style="font-size:20.5px;line-height:1.35"><b style="color:var(--accent)">E na nota fiscal:</b> desde ago/2026 o leiaute nacional tem <b>campos próprios de IBS/CBS</b> — o destaque que o consumidor e o split payment vão ler (slide 20).</p>
+      </div>
+      <p class="sub" style="font-size:20.5px;margin-top:2px">O varejo já se mexeu: o IDV (70+ redes) discute com Senacon e Receita como exibir o preço com IBS/CBS destacado — <b>sem decisão até aqui</b>. O contrato de representação é a primeira peça do dominó: <b>quem se antecipa escolhe os termos</b>.</p>
+      <p class="fonte">TAG Law (03/11/2026) · dispositivos conferidos no Planalto · tema em aberto na Senacon · etiqueta: simulação didática</p>
+    </div>
+  </div>
+</section>
+
+<!-- 12 · NEUTRALIDADE ======================================== -->
+<section class="slide" id="sneu" style="justify-content:center;padding-bottom:170px">
+  <h2 class="manchete" style="font-size:96px;max-width:1640px">A alternativa tem nome: <em>neutralidade.</em></h2>
+  <div class="duas" style="margin-top:40px">
+    <div class="painel" style="padding:40px 44px"><p style="font-family:var(--display);font-weight:900;font-size:120px;line-height:.6;color:var(--accent)">&ldquo;</p><p style="font-family:var(--display);font-size:34px;line-height:1.35;margin-top:6px">O imposto […] será informado pelo princípio da <b style="color:var(--accent)">neutralidade</b>.</p><p class="fonte" style="margin-top:22px;font-size:22px">CF, art. 156-A, §1º (EC 132/2023)</p></div>
+    <div class="painel" style="padding:40px 44px"><p style="font-family:var(--display);font-weight:900;font-size:120px;line-height:.6;color:var(--accent)">&ldquo;</p><p style="font-family:var(--display);font-size:34px;line-height:1.35;margin-top:6px">Os tributos &ldquo;devem evitar <b style="color:var(--accent)">distorcer as decisões</b> de consumo e de organização da atividade econômica&rdquo;.</p><p class="fonte" style="margin-top:22px;font-size:22px">LC 214/2025, art. 2º</p></div>
+  </div>
+  <div class="painel" style="margin-top:26px;border-left:8px solid var(--accent);padding:18px 36px;max-width:1640px">
+    <p style="font-size:24px;font-weight:900;color:var(--accent);letter-spacing:.03em">E SEM AUMENTAR A CARGA — POR DESENHO</p>
+    <p style="font-size:22px;margin-top:6px;line-height:1.4">As alíquotas de referência são fixadas pelo Senado "de forma a assegurar" que a receita dos tributos novos seja <b>equivalente à redução</b> da receita dos extintos — troca de arrecadação, não aumento (ADCT, art. 130, I a III — EC 132/2023).</p>
+  </div>
+  <p class="sub" style="margin-top:24px;font-size:26px;max-width:1640px">A neutralidade da lei vale para o <b>tributo</b> — ela não reescreve o seu contrato. Quem manda no contrato é a Lei 4.886. Mas o espírito da Reforma é esse: ninguém ganha nem perde pela forma. <b class="marca">Se o tributo é neutro por desenho, o contrato pode ser neutro por escolha.</b></p>
+</section>
+
+<!-- 13 · PERCENTUAL CALIBRADO ================================ -->
+<section class="slide" id="s15">
+  <h2 style="font-size:60px">Neutralidade na prática: o mesmo dinheiro, em outra base.</h2>
+  <div class="painel" style="margin-top:24px;padding:16px 36px">
+    <svg viewBox="0 0 1560 150" style="width:72%;display:block;margin:0 auto" role="img" aria-label="Cálculo do percentual calibrado">
+      <g font-weight="800" fill="var(--ink)">
+        <text x="20"  y="70" font-size="40">5% <tspan font-size="26" font-weight="500" fill="var(--muted)">sobre a mercadoria (R$ 100)</tspan></text>
+        <text x="20"  y="120" font-size="30" fill="var(--muted)" font-weight="500">= R$ 5,00 de meta econômica</text>
+        <text x="620" y="88" font-size="56" fill="var(--muted)">÷</text>
+        <text x="720" y="70" font-size="40">R$ 130 <tspan font-size="26" font-weight="500" fill="var(--muted)">base contratual (nota com IVA)</tspan></text>
+        <text x="1250" y="88" font-size="56" fill="var(--muted)">=</text>
+        <text x="1316" y="90" font-size="64" fill="var(--accent)" font-weight="800" class="num">3,85%</text>
+      </g>
+    </svg>
+  </div>
+  <div class="duas" style="margin-top:24px">
+    <div class="painel" style="padding:26px 34px">
+      <p style="font-size:27px;font-weight:700">Contratos antigos · aditivo de neutralidade</p>
+      <p class="sub" style="font-size:23px;margin-top:10px">Aditivo <b>bilateral</b>: percentual <b>ajustável para preservar a remuneração</b> — referência <b class="marca" style="padding:0 5px;border-radius:3px">volume de vendas × %</b>, memória de cálculo aberta, nunca redução unilateral (REsp 1.162.985/RS).</p>
+    </div>
+    <div class="painel" style="padding:26px 34px">
+      <p style="font-size:27px;font-weight:700">Contratos novos · o caminho mais fácil</p>
+      <p class="sub" style="font-size:23px;margin-top:10px">Percentual menor <b>sobre o montante total</b>, impostos incluídos (5% ≈ <b class="num">3,85%</b> sobre a nota cheia): o cenário <b>mais conservador</b>, aderente ao §4º — com <b>cláusula de neutralidade</b> nos considerandos.</p>
+    </div>
+  </div>
+  <div class="painel" style="display:flex;gap:38px;align-items:center;margin-top:24px;padding:20px 36px;flex:1;min-height:0">
+    <div style="flex:none;text-align:center">
+      <svg viewBox="0 0 300 150" style="width:290px" aria-hidden="true">
+        <rect x="8" y="36" width="284" height="78" fill="rgba(200,146,30,.10)"/>
+        <line x1="8" y1="36" x2="292" y2="36" stroke="#C8921E" stroke-width="3" stroke-dasharray="9 7"/>
+        <line x1="8" y1="114" x2="292" y2="114" stroke="#2E77B8" stroke-width="3" stroke-dasharray="9 7"/>
+        <polyline points="14,82 58,70 102,90 146,74 190,94 234,76 286,84" fill="none" stroke="#15241C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="10" y="24" font-size="16.5" font-weight="700" fill="#C8921E" font-family="Archivo,Arial">teto: não captura a carga</text>
+        <text x="10" y="141" font-size="16.5" font-weight="700" fill="#2E77B8" font-family="Archivo,Arial">piso: média 6 meses (§7º)</text>
+      </svg>
+      <p class="fonte" style="font-size:15px;margin-top:2px">a comissão vive no corredor</p>
+    </div>
+    <div>
+      <p style="font-size:25px;font-weight:900">A matemática do aditivo: <span style="color:var(--accent)">revisão periódica com dupla trava.</span></p>
+      <p style="font-size:21.5px;margin-top:6px;line-height:1.42">O % é <b>revisto periodicamente</b> (a cada semestre, ou a cada virada de alíquota do cronograma), com memória de cálculo anexa. <b style="color:#2E77B8">Piso</b>: a média das comissões dos últimos 6 meses, com complemento automático — o §7º é respeitado por construção. <b style="color:var(--accent)">Teto</b>: o % recalibra para a comissão <b>não capturar a variação da carga tributária</b> — nem o ganho da nota cheia, nem a queda. Em <b>2027–2028 a carga pode até cair</b> (depende do efeito do ICMS em cada carteira); com o <b>IBS, de 2029 em diante, a diferença se acentua</b> — e mudar contrato consolidado é sempre mais difícil. Por isso o aditivo se assina <b class="marca" style="padding:0 5px;border-radius:3px">agora</b>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 13b · PERCENTUAL VARIÁVEL · CLÁUSULA-GATILHO ============= -->
+<section class="slide" id="svar">
+  <h2 style="font-size:54px">Dá para ir além: <em style="font-family:var(--display);font-style:italic;color:var(--accent)">percentual menor sobre o todo — e até variável.</em></h2>
+  <div style="display:flex;gap:36px;margin-top:28px;flex:1;min-height:0">
+
+    <!-- balança -->
+    <div class="painel" style="width:44%;flex:none;display:flex;flex-direction:column;padding:30px 34px">
+      <p style="font-size:25px;font-weight:700">A balança da neutralidade</p>
+      <svg viewBox="0 0 740 440" style="width:100%;flex:1;min-height:0;margin-top:10px" role="img" aria-label="Balança equilibrada: 5% sobre 100 é o mesmo que 3,85% sobre 130">
+        <rect x="250" y="26" width="240" height="54" rx="27" fill="var(--marker)"/>
+        <text x="370" y="61" font-size="26" font-weight="800" fill="var(--ink)" text-anchor="middle">= o mesmo dinheiro</text>
+        <line x1="120" y1="112" x2="620" y2="112" stroke="var(--ink)" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="370" cy="112" r="11" fill="var(--ink)"/>
+        <polygon points="370,118 334,398 406,398" fill="var(--ink)" opacity=".92"/>
+        <rect x="300" y="398" width="140" height="12" rx="6" fill="var(--ink)"/>
+        <line x1="120" y1="112" x2="120" y2="152" stroke="var(--ink)" stroke-width="4"/>
+        <line x1="620" y1="112" x2="620" y2="152" stroke="var(--ink)" stroke-width="4"/>
+        <g>
+          <rect x="5" y="152" width="230" height="168" rx="14" fill="#FFFFFF" stroke="var(--line)"/>
+          <text x="120" y="212" font-size="42" font-weight="800" fill="var(--accent)" text-anchor="middle" class="num">R$ 5,00</text>
+          <text x="120" y="254" font-size="23" font-weight="700" fill="var(--ink)" text-anchor="middle" class="num">5,00% × R$ 100</text>
+          <text x="120" y="288" font-size="18" fill="var(--muted)" text-anchor="middle">mercadoria, sem IVA</text>
+        </g>
+        <g>
+          <rect x="505" y="152" width="230" height="168" rx="14" fill="#FFFFFF" stroke="var(--accent)" stroke-width="1.5"/>
+          <text x="620" y="212" font-size="42" font-weight="800" fill="var(--accent)" text-anchor="middle" class="num">R$ 5,00</text>
+          <text x="620" y="254" font-size="23" font-weight="700" fill="var(--ink)" text-anchor="middle" class="num">3,85% × R$ 130</text>
+          <text x="620" y="288" font-size="18" fill="var(--muted)" text-anchor="middle">nota cheia, IVA por fora</text>
+        </g>
+      </svg>
+      <p class="fonte" style="margin-top:12px">Base cheia (§4º atendido) · meta econômica preservada · memória de cálculo nos considerandos.</p>
+    </div>
+
+    <!-- cláusula-gatilho -->
+    <div class="painel" style="flex:1;display:flex;flex-direction:column;padding:30px 34px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:20px">
+        <p style="font-size:25px;font-weight:700">Cláusula-gatilho: <b class="num" style="color:var(--accent)">% = 5% ÷ (1 + alíquota do momento)</b></p>
+        <img src="img/rfb.svg" alt="Receita Federal do Brasil" style="height:52px;flex:none">
+      </div>
+      <svg viewBox="0 0 980 440" style="width:100%;flex:1;min-height:0;margin-top:10px" role="img" aria-label="Percentual calibrado caindo de 4,49% a 3,70% conforme a alíquota sobe de 11,3% a 35%">
+        <rect x="672" y="40" width="248" height="290" fill="rgba(46,119,184,.07)"/>
+        <text x="796" y="64" font-size="19" fill="var(--muted)" text-anchor="middle">IBS: alíquota ainda desconhecida</text>
+        <line x1="80" y1="330" x2="920" y2="330" stroke="var(--line)" stroke-width="2"/>
+        <polyline points="80,91 388,168 566,209 672,231 743,245 920,282" fill="none" stroke="#2E77B8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="80"  cy="91"  r="9" fill="#2E77B8" stroke="#FFFFFF" stroke-width="3"/>
+        <circle cx="743" cy="245" r="11" fill="var(--accent)" stroke="#FFFFFF" stroke-width="3"/>
+        <circle cx="920" cy="282" r="9" fill="#2E77B8" stroke="#FFFFFF" stroke-width="3"/>
+        <text x="96"  y="80"  font-size="23" font-weight="800" fill="#2E77B8" class="num">4,49%</text>
+        <text x="755" y="222" font-size="23" font-weight="800" fill="var(--accent)" text-anchor="middle" class="num">3,85%</text>
+        <text x="905" y="266" font-size="22" font-weight="800" fill="#2E77B8" text-anchor="end" class="num">3,70%</text>
+        <g fill="var(--muted)">
+          <text x="80"  y="356" font-size="21" font-weight="800" fill="var(--ink)" class="num">11,3%</text>
+          <text x="80"  y="381" font-size="17">2027 · só a CBS</text>
+          <text x="743" y="356" font-size="21" font-weight="800" fill="var(--accent)" text-anchor="middle" class="num">30%</text>
+          <text x="743" y="381" font-size="17" text-anchor="middle">referência</text>
+          <text x="920" y="356" font-size="21" font-weight="800" fill="var(--ink)" text-anchor="end" class="num">35%</text>
+          <text x="920" y="381" font-size="17" text-anchor="end">teto do gatilho</text>
+        </g>
+        <rect x="80" y="394" width="840" height="46" rx="10" fill="var(--marker)"/>
+        <text x="500" y="424" font-size="20" font-weight="800" fill="var(--ink)" text-anchor="middle">R$ 5,00 — o que o representante recebe e o custo efetivo da empresa, em qualquer alíquota</text>
+      </svg>
+      <p class="fonte" style="margin-top:12px">O desembolso varia; o custo efetivo, não: o IVA destacado "por fora" na comissão volta como crédito integral. CBS administrada pela Receita Federal; IBS, pelo Comitê Gestor — <b style="color:var(--ink)">a alíquota definitiva ainda não foi fixada</b> (resolução do Senado pendente); CBS 11,3% (TCU) e IVA ~30% são referências.</p>
+    </div>
+  </div>
+  <div class="painel" style="margin-top:24px;border-left:7px solid var(--risk);padding:24px 32px">
+    <p class="sub" style="font-size:24px;max-width:1640px;margin-top:0"><b style="color:var(--risk)">Há risco — e ele se administra.</b> O percentual nominal cai, e o §7º protege a média dos 6 meses. Por isso o gatilho só vale <b>bilateral</b>, com memória de cálculo anexa e <b>piso da média com complemento automático</b>. <b class="marca">É uma ponte para a transição</b> — reajustável se a legislação dos representantes mudar com a Reforma.</p>
+  </div>
+</section>
+
+<!-- 14 · MANIFESTO GANHA-GANHA =============================== -->
+<section class="slide" id="s15b" style="background:linear-gradient(to right, rgba(251,250,246,.96) 44%, rgba(251,250,246,.8) 72%, rgba(251,250,246,.5)), url('img/handshake.jpg') right center/cover no-repeat">
+  <div style="flex:1;display:flex;flex-direction:column;justify-content:center">
+    <h2 class="manchete" style="font-size:116px;max-width:1250px">Negócio bom é quando é bom <em>para os dois.</em></h2>
+    <p class="sub" style="margin-top:48px;font-size:33px;max-width:1060px">A conta tem que fechar para a empresa <b>e</b> para o representante — com transparência, memória de cálculo e as travas da lei respeitadas. E isso se constrói com <b class="marca" style="padding:0 7px;border-radius:3px">diálogo</b>: uma relação amistosa e produtiva entre representada e representante — o aditivo se negocia à mesa, não se impõe.<br><br><b>O que não pode acontecer é só o Fisco ganhar.</b></p>
+  </div>
+</section>
+
+<!-- 15 · PAUSA · INTERLÚDIO (interação 1) ==================== -->
+<section class="slide" id="s2">
+  <div style="flex:1;display:flex;flex-direction:column;justify-content:center">
+    <h2 style="font-size:64px;max-width:1500px">Pausa rápida: levanta a mão quem sabe, de cabeça, o regime tributário de cada representante seu.</h2>
+    <p class="sub">Simples puro? Simples híbrido? Regime regular? <b>Em 2027, essa resposta vira dinheiro</b> — pra mais ou pra menos.</p>
+  </div>
+</section>
+
+<!-- 16 · COM A REFORMA: CRÉDITO INTEGRAL ===================== -->
+<section class="slide" id="s9">
+  <div style="flex:1;display:flex;flex-direction:column;justify-content:center">
+    <h2 style="font-size:48px">Com a Reforma, a lógica vira do avesso:</h2>
+    <p class="manchete" style="font-size:76px;margin-top:14px">a comissão passa a gerar <em>crédito.</em></p>
+    <div class="tres" style="margin-top:26px">
+      <div class="painel" style="border-color:rgba(200,146,30,.45)">
+        <svg viewBox="0 0 64 56" style="width:62px;height:54px;color:#2E77B8" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h26l10 10v38H14z"/><path d="M40 4v10h10"/><path d="M21 24h16M21 31h11"/><circle cx="25" cy="42" r="3.2"/><circle cx="37" cy="46" r="3.2"/><path d="M40 38 22 50"/></svg>
+        <p style="font-size:30px;font-weight:800;margin-top:12px">Regime regular</p>
+        <p class="sub" style="margin-top:10px;font-size:26px">IVA destacado na nota de comissão → <b>crédito integral</b> para a empresa.</p>
+      </div>
+      <div class="painel" style="border-color:rgba(200,146,30,.45)">
+        <svg viewBox="0 0 64 56" style="width:62px;height:54px;color:var(--accent)" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="18" width="30" height="30" rx="4"/><path d="M13 33h16"/><path d="M12 26.5h.1M30 41h.1"/><circle cx="50" cy="16" r="10"/><path d="M50 11v10M47 13.5h6"/><path d="M38 28l6-6m0 0h-5m5 0v5"/></svg>
+        <p style="font-size:30px;font-weight:800;margin-top:12px">Simples híbrido</p>
+        <p class="sub" style="margin-top:10px;font-size:26px">Representante no Simples recolhe IBS/CBS <b>"por fora"</b> do DAS → <b>crédito integral</b> também.</p>
+      </div>
+      <div class="painel">
+        <svg viewBox="0 0 64 56" style="width:62px;height:54px;color:var(--muted)" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="12" width="44" height="36" rx="4"/><path d="M10 22h44"/><circle cx="32" cy="36" r="8"/><path d="M32 31.5v9M29.2 34h5.6"/></svg>
+        <p style="font-size:30px;font-weight:800;margin-top:12px;color:var(--muted)">Simples puro</p>
+        <p class="sub" style="margin-top:10px;font-size:26px">IVA <b>dentro do DAS</b>: crédito limitado à parcela de IBS/CBS <b>efetivamente devida no DAS</b> — uma fração, impressa na nota.</p>
+      </div>
+    </div>
+    <div class="painel" style="margin-top:26px;border-left:8px solid var(--accent);padding:18px 34px;display:flex;gap:34px;align-items:center">
+      <div style="flex:1">
+        <p style="font-size:14.5px;font-weight:800;letter-spacing:.12em;color:var(--muted)">O COMITÊ GESTOR DO SIMPLES REGULAMENTOU HÁ 15 DIAS — RESOLUÇÃO CGSN Nº 196, DE 16/11/2026</p>
+        <p style="font-family:var(--display);font-size:22.5px;line-height:1.38;margin-top:8px">A nota do optante indicará o direito ao crédito <b class="marca" style="padding:0 5px;border-radius:3px">"com indicação dos respectivos percentuais e valores"</b> (art. 59, §4º, IV) — crédito <b>"limitado ao valor do IBS e da CBS efetivamente devido na operação"</b> (art. 58, §7º), pelo percentual efetivo da faixa do mês (art. 60).</p>
+      </div>
+      <div style="flex:none;width:470px;background:#FBF0D4;border:1px solid var(--accent);border-radius:8px;padding:14px 24px">
+        <p style="font-size:14.5px;font-weight:800;letter-spacing:.1em;color:var(--accent)">NUMA COMISSÃO DE R$ 10.000, EM 2027 (SÓ CBS)</p>
+        <p style="font-size:20px;margin-top:8px">Anexo V (representação, 1ª faixa): <b class="num">R$ 262,88</b> <span class="fonte" style="font-size:15px">(15,5% × 16,96%)</span></p>
+        <p style="font-size:20px;margin-top:4px">Anexo III (com fator R): <b class="num">R$ 92,58</b> <span class="fonte" style="font-size:15px">(6% × 15,43%)</span></p>
+        <p class="fonte" style="font-size:14.5px;margin-top:7px">a escada sobe com o IBS: na 1ª faixa do Anexo V, ≈ R$ 483 em 2033</p>
+      </div>
+    </div>
+    <p class="sub" style="margin-top:20px;font-size:24px"><b>O regime tributário do representante vira critério de contratação e de negociação.</b></p>
+  </div>
+</section>
+
+<!-- 17 · CALCULADORA · A CONTA DO CUSTO EFETIVO ============== -->
+<section class="slide" id="scalc">
+  <h2 style="font-size:56px">A mesma comissão, três regimes — <em style="font-family:var(--display);font-style:italic;color:var(--accent)">qual é o custo efetivo?</em></h2>
+  <div style="display:flex;gap:40px;margin-top:20px;flex:1;min-height:0">
+
+    <!-- controles -->
+    <div class="painel ui" style="width:500px;flex:none;display:flex;flex-direction:column;gap:14px;padding:24px 30px">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline">
+          <p style="font-size:21px;font-weight:700;color:var(--muted);letter-spacing:.04em">COMISSÃO CONTRATADA</p>
+          <p class="num" id="cOut" style="font-size:38px;white-space:nowrap;font-weight:900;color:var(--ink)">R$ 10.000</p>
+        </div>
+        <input class="ctl" id="cIn" type="range" min="1000" max="100000" step="1000" value="10000" aria-label="Comissão contratada em reais">
+      </div>
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline">
+          <p style="font-size:21px;font-weight:700;color:var(--muted);letter-spacing:.04em">ALÍQUOTA IVA (CBS+IBS)</p>
+          <p class="num" id="tOut" style="font-size:38px;white-space:nowrap;font-weight:900;color:var(--ink)">30,0%</p>
+        </div>
+        <input class="ctl" id="tIn" type="range" min="10" max="35" step="0.1" value="30" aria-label="Alíquota do IVA em porcento">
+        <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
+          <button class="chip" type="button" data-t="11.3">2027 · CBS 11,3%</button>
+          <button class="chip" type="button" data-t="30">2033 · ~30%</button>
+          <button class="chip" type="button" data-t="35">teto? 35%</button>
+        </div>
+      </div>
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline">
+          <p style="font-size:21px;font-weight:700;color:var(--muted);letter-spacing:.04em">CRÉDITO NO SIMPLES PURO</p>
+          <p class="num" id="sOut" style="font-size:38px;white-space:nowrap;font-weight:900;color:var(--ink)">4,0%</p>
+        </div>
+        <input class="ctl" id="sIn" type="range" min="0" max="10" step="0.5" value="4" aria-label="Crédito aproveitável no Simples puro, em porcento da comissão">
+        <p class="fonte" style="margin-top:8px;font-size:15px">parcela do DAS que é CBS+IBS (Res. CGSN 196/2026, 1ª faixa): Anexo V 2,66%→4,83% · Anexo III 0,93%→2,95% — padrão 4%.</p>
+      </div>
+      <div style="background:var(--panel-2);border-radius:12px;padding:14px 18px">
+        <p style="font-size:17px;font-weight:800;letter-spacing:.05em;color:var(--muted)">ONDE ELE ESTÁ NO SIMPLES?</p>
+        <p class="fonte" style="font-size:15px;margin-top:5px;line-height:1.4">Representação: <b style="color:var(--ink)">Anexo V</b> (15,5% na 1ª faixa) · folha ≥ 28% da receita (fator R) → <b style="color:var(--ink)">Anexo III</b> (6%). O % do crédito sai <b style="color:var(--ink)">impresso na nota</b> (CF 146, §3º, II · LC 123, art. 23, §1º-A · Res. CGSN 196/2026).</p>
+      </div>
+      <p class="fonte" style="margin-top:auto;border-top:1px solid var(--line);padding-top:8px;font-size:15px">Mesmo valor ao representante nos 3 cenários · CBS 11,3% (TCU) · IVA ~30% — <b style="color:var(--ink)">alíquota definitiva não fixada</b> (Senado).</p>
+    </div>
+
+    <!-- gráfico -->
+    <div class="painel" style="flex:1;display:flex;flex-direction:column;padding:38px 44px 30px">
+      <div id="chart" style="flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:56px;align-items:end;min-height:0;position:relative">
+        <div id="refLine" style="position:absolute;left:0;right:0;border-top:2px dashed rgba(21,36,28,.4);z-index:0"></div>
+        <!-- 3 grupos idênticos -->
+        <div class="grp" data-k="reg"><div class="bars"><div class="bar b-des"><i></i><b class="v num"></b></div><div class="bar b-cus"><i></i><b class="v num"></b></div></div></div>
+        <div class="grp" data-k="hib"><div class="bars"><div class="bar b-des"><i></i><b class="v num"></b></div><div class="bar b-cus"><i></i><b class="v num"></b></div></div></div>
+        <div class="grp" data-k="sim"><div class="bars"><div class="bar b-des"><i></i><b class="v num"></b></div><div class="bar b-cus"><i></i><b class="v num"></b></div></div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:56px;margin-top:18px">
+        <div class="leg"><p class="t">Regime regular</p><p class="c num" id="credReg"></p><p class="e">custo efetivo <b class="num" id="cusReg"></b></p></div>
+        <div class="leg"><p class="t">Simples híbrido</p><p class="c num" id="credHib"></p><p class="e">custo efetivo <b class="num" id="cusHib"></b></p></div>
+        <div class="leg"><p class="t">Simples puro</p><p class="c num" id="credSim"></p><p class="e">custo efetivo <b class="num" id="cusSim"></b></p></div>
+      </div>
+      <div style="display:flex;gap:34px;margin-top:20px;border-top:1px solid var(--line);padding-top:14px">
+        <span style="font-size:20px;color:var(--muted)"><i class="sw" style="background:#2E77B8"></i> desembolso no pagamento</span>
+        <span style="font-size:20px;color:var(--muted)"><i class="sw" style="background:var(--accent)"></i> custo efetivo (após o crédito)</span>
+        <span style="font-size:20px;color:var(--muted)"><i style="display:inline-block;width:26px;height:0;border-top:2px dashed rgba(21,36,28,.5);vertical-align:5px;margin-right:8px"></i> comissão contratada (linha)</span>
+      </div>
+    </div>
+  </div>
+  <p class="sub" id="insight" style="margin-top:14px;font-size:25px;max-width:1640px"></p>
+</section>
+
+<!-- 18 · PERGUNTA-ÂNCORA (interação 2) ======================= -->
+<section class="slide" id="s10">
+  <h2 class="manchete" style="font-size:82px;max-width:1640px">Sua empresa já pensou <em>qual é o melhor caminho?</em></h2>
+  <div style="display:grid;grid-template-columns:285px 90px 1fr;align-items:stretch;flex:1;margin-top:34px;min-height:0">
+    <div class="painel" style="align-self:center;padding:30px 24px;text-align:center">
+      <p style="font-size:20px;font-weight:700;color:var(--muted);letter-spacing:.05em">COMISSÃO CONTRATADA</p>
+      <p class="num" style="font-size:50px;font-weight:900;margin-top:8px">R$ 10.000</p>
+      <p class="fonte" style="margin-top:10px">IVA ~30% · alíquota definitiva não fixada</p>
+    </div>
+    <svg viewBox="0 0 90 560" preserveAspectRatio="none" style="width:100%;height:100%" aria-hidden="true">
+      <path d="M0,280 C48,280 42,128 82,128" fill="none" stroke="#2E77B8" stroke-width="5"/>
+      <path d="M0,280 C48,280 42,432 82,432" fill="none" stroke="var(--accent)" stroke-width="5"/>
+      <polygon points="90,128 76,119 76,137" fill="#2E77B8"/>
+      <polygon points="90,432 76,423 76,441" fill="var(--accent)"/>
+    </svg>
+    <div style="display:flex;flex-direction:column;gap:22px;min-height:0">
+      <div class="painel" style="flex:1;border-left:7px solid #2E77B8;padding:26px 34px;display:flex;flex-direction:column;justify-content:center">
+        <p style="font-size:26px;font-weight:800;color:#2E77B8">Caminho 1 · exigir o destaque <span style="font-weight:500;color:var(--muted);font-size:21px">— regime regular ou Simples híbrido</span></p>
+        <div style="display:flex;gap:56px;margin-top:14px;align-items:baseline">
+          <div><p class="fonte">desembolso hoje</p><p class="num" style="font-size:40px;font-weight:900;color:#2E77B8;margin-top:2px">R$ 13.000</p></div>
+          <div><p class="fonte">crédito CBS + IBS</p><p class="num" style="font-size:40px;font-weight:900;color:var(--ink);margin-top:2px">+ R$ 3.000</p></div>
+          <div><p class="fonte">custo efetivo</p><p class="num" style="font-size:40px;font-weight:900;color:var(--accent);margin-top:2px">R$ 10.000</p></div>
+        </div>
+        <p style="font-size:21px;color:var(--muted);margin-top:12px">Fluxo de caixa: <b class="marca" style="padding:0 6px;border-radius:3px">adianta R$ 3.000</b> entre o pagamento e a apuração — impacto de caixa, não custo.</p>
+      </div>
+      <div class="painel" style="flex:1;border-left:7px solid var(--accent);padding:26px 34px;display:flex;flex-direction:column;justify-content:center">
+        <p style="font-size:26px;font-weight:800;color:var(--accent)">Caminho 2 · pagar sem destaque <span style="font-weight:500;color:var(--muted);font-size:21px">— Simples puro</span></p>
+        <div style="display:flex;gap:56px;margin-top:14px;align-items:baseline">
+          <div><p class="fonte">desembolso hoje</p><p class="num" style="font-size:40px;font-weight:900;color:#2E77B8;margin-top:2px">R$ 10.000</p></div>
+          <div><p class="fonte">crédito transferido</p><p class="num" style="font-size:40px;font-weight:900;color:var(--ink);margin-top:2px">≈ + R$ 400</p></div>
+          <div><p class="fonte">custo efetivo</p><p class="num" style="font-size:40px;font-weight:900;color:var(--accent);margin-top:2px">R$ 9.600</p></div>
+        </div>
+        <p style="font-size:21px;color:var(--muted);margin-top:12px">Caixa leve hoje, crédito quase zero amanhã: <b style="color:var(--ink)">a economia real é R$ 400</b> — não os R$ 3.000 que o desembolso sugere. O % do crédito vem impresso na nota (LC 123, art. 23, §2º).</p>
+      </div>
+    </div>
+  </div>
+  <p class="sub" style="margin-top:24px;font-size:24px;max-width:1640px">Quem aqui já fez essa conta com o contrato na mesa? <span style="color:var(--muted)">Premissas: comissão R$ 10.000 · IVA ~30% (estimativa; definitiva não fixada) · crédito no Simples ≈ 4% (horizonte 2033; em 2027, só CBS: R$ 263 no Anexo V, 1ª faixa). Base: CF, art. 146, §3º, II · LC 214, art. 47, §9º, II · LC 123, art. 23, §1º-A · Res. CGSN 196/2026.</span></p>
+</section>
+
+<!-- 20 · A NOTA FISCAL: DESTAQUE × CRÉDITO IMPRESSO ========== -->
+<section class="slide" id="snf">
+  <h2 style="font-size:52px">E onde a empresa vê isso? <em style="font-family:var(--display);color:var(--accent)">Na nota que ele já emite.</em></h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:22px;flex:1;min-height:0">
+
+    <!-- nota A: regular / híbrido -->
+    <div class="painel" style="border-top:8px solid #2E77B8;padding:22px 30px;display:flex;flex-direction:column">
+      <div style="display:flex;justify-content:space-between;align-items:baseline">
+        <p style="font-size:15px;font-weight:800;letter-spacing:.14em;color:var(--muted)">NFS-e · EMISSOR NACIONAL</p>
+        <p class="fonte" style="font-size:13px;border:1px solid var(--line);padding:2px 10px;border-radius:3px">SIMULAÇÃO DIDÁTICA</p>
+      </div>
+      <p style="font-size:25px;font-weight:800;color:#2E77B8;margin-top:8px">Regime regular ou Simples híbrido</p>
+      <div style="border-top:2px dashed var(--line);margin:14px 0 12px"></div>
+      <p style="font-size:17.5px;color:var(--muted)">Prestador: <b style="color:var(--ink)">Representante Exemplo Ltda</b> · Tomador: <b style="color:var(--ink)">Indústria Exemplo S.A.</b></p>
+      <p style="font-size:17.5px;color:var(--muted);margin-top:4px">Discriminação: <b style="color:var(--ink)">comissão — representação comercial</b></p>
+      <div style="border-top:2px dashed var(--line);margin:12px 0"></div>
+      <div style="display:flex;justify-content:space-between;font-size:21px"><span>Valor do serviço (comissão)</span><span class="num" style="font-weight:700">R$ 10.000,00</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:21px;margin-top:8px"><span>IBS + CBS destacados <b class="marca" style="padding:0 5px;border-radius:3px">"por fora"</b> · ~30% (estimativa)</span><span class="num" style="font-weight:700;color:#2E77B8">+ R$ 3.000,00</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:25px;font-weight:900;margin-top:12px;padding-top:12px;border-top:2px solid var(--line)"><span>VALOR TOTAL DO DOCUMENTO</span><span class="num">R$ 13.000,00</span></div>
+      <div style="border:2px dashed var(--line);border-radius:6px;padding:14px 18px;margin-top:18px">
+        <p style="font-size:14px;font-weight:800;letter-spacing:.12em;color:var(--muted)">CAMPOS DO LEIAUTE NACIONAL</p>
+        <p style="font-size:18px;color:var(--muted);margin-top:6px">IBS e CBS têm <b style="color:var(--ink)">campos próprios na NF-e/NFS-e</b> — base de cálculo, alíquota e valor — ativos desde <b style="color:var(--ink)">agosto de 2026</b>. O split payment lê exatamente o que está destacado aqui.</p>
+      </div>
+      <div style="background:#EAF2FA;border:1px solid #2E77B8;border-radius:6px;padding:12px 16px;margin-top:auto">
+        <p style="font-size:19px;color:var(--ink)"><b style="color:#2E77B8">Crédito do tomador: R$ 3.000</b> — integral, e <b>condicionado ao destaque correto</b> na nota (LC 214, art. 48, p. único).</p>
+      </div>
+    </div>
+
+    <!-- nota B: Simples puro -->
+    <div class="painel" style="border-top:8px solid var(--accent);padding:22px 30px;display:flex;flex-direction:column">
+      <div style="display:flex;justify-content:space-between;align-items:baseline">
+        <p style="font-size:15px;font-weight:800;letter-spacing:.14em;color:var(--muted)">NFS-e · EMISSOR NACIONAL</p>
+        <p class="fonte" style="font-size:13px;border:1px solid var(--line);padding:2px 10px;border-radius:3px">SIMULAÇÃO DIDÁTICA</p>
+      </div>
+      <p style="font-size:25px;font-weight:800;color:var(--accent);margin-top:8px">Simples Nacional (puro)</p>
+      <div style="border-top:2px dashed var(--line);margin:14px 0 12px"></div>
+      <p style="font-size:17.5px;color:var(--muted)">Prestador: <b style="color:var(--ink)">Representante Exemplo Ltda</b> — optante pelo Simples Nacional</p>
+      <p style="font-size:17.5px;color:var(--muted);margin-top:4px">Discriminação: <b style="color:var(--ink)">comissão — representação comercial</b></p>
+      <div style="border-top:2px dashed var(--line);margin:12px 0"></div>
+      <div style="display:flex;justify-content:space-between;font-size:21px"><span>Valor do serviço (comissão)</span><span class="num" style="font-weight:700">R$ 10.000,00</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:21px;margin-top:8px"><span>IBS/CBS — sem destaque <span style="color:var(--muted)">(dentro do DAS)</span></span><span class="num" style="font-weight:700;color:var(--muted)">—</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:25px;font-weight:900;margin-top:12px;padding-top:12px;border-top:2px solid var(--line)"><span>VALOR TOTAL DO DOCUMENTO</span><span class="num">R$ 10.000,00</span></div>
+      <div style="border:2px dashed var(--line);border-radius:6px;padding:14px 18px;margin-top:18px">
+        <p style="font-size:14px;font-weight:800;letter-spacing:.12em;color:var(--muted)">INFORMAÇÕES COMPLEMENTARES</p>
+        <p style="font-size:18px;color:var(--ink);margin-top:6px;font-style:italic">"Optante pelo Simples Nacional — alíquota do crédito de IBS/CBS: 4,00%"<span style="font-style:normal;color:var(--muted)"> (exemplo — o número real sai da faixa do representante no mês)</span></p>
+      </div>
+      <div style="background:#FBF0D4;border:1px solid var(--accent);border-radius:6px;padding:12px 16px;margin-top:auto">
+        <p style="font-size:19px;color:var(--ink)">A alíquota do crédito <b class="marca" style="padding:0 5px;border-radius:3px">"deverá ser informada no documento fiscal"</b> — a da faixa do mês, Anexos I a V (LC 123, art. 23, §2º · Res. CGSN 196/2026, arts. 59, §4º, IV, e 60). <b style="color:var(--accent)">Crédito do tomador ≈ R$ 400.</b></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- linha do tempo das obrigações -->
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:26px;margin-top:22px">
+    <div style="border-left:5px solid #2E77B8;padding:4px 0 4px 16px">
+      <p class="num" style="font-size:22px;font-weight:900">01/11/2026 <span style="font-size:16px;font-weight:700;color:#2E77B8">· já vale</span></p>
+      <p style="font-size:17.5px;color:var(--muted);margin-top:3px">ME/EPP do Simples só emitem NFS-e pelo <b style="color:var(--ink)">Emissor Nacional</b> (Res. CGSN 191/2026).</p>
+    </div>
+    <div style="border-left:5px solid var(--line);padding:4px 0 4px 16px">
+      <p class="num" style="font-size:22px;font-weight:900">até 31/12/2026</p>
+      <p style="font-size:17.5px;color:var(--muted);margin-top:3px">Optante do Simples <b style="color:var(--ink)">fora das alíquotas-teste</b> de IBS/CBS (LC 214, art. 348, III, "c").</p>
+    </div>
+    <div style="border-left:5px solid var(--accent);padding:4px 0 4px 16px">
+      <p class="num" style="font-size:22px;font-weight:900">01/01/2027</p>
+      <p style="font-size:17.5px;color:var(--muted);margin-top:3px">CBS incide: <b style="color:var(--ink)">destaque "por fora"</b> (regular/híbrido) ou <b style="color:var(--ink)">% do crédito na nota</b> (Simples).</p>
+    </div>
+  </div>
+  <p class="fonte" style="margin-top:14px">Valores simulados (comissão R$ 10.000 · IVA ~30% estimado (definitiva não fixada) · crédito do Simples ≈ 4%, varia por anexo e faixa). Fontes: Res. CGSN 191/2026 · LC 214/2025, arts. 60, 48 (p. único) e 348 · LC 123, art. 23, §§ 1º-A e 2º · gov.br/nfse — links em FONTES.md.</p>
+</section>
+
+<!-- 21 · CALENDÁRIO DO CRÉDITO =============================== -->
+<section class="slide" id="sfluxo">
+  <h2 style="font-size:52px">O calendário do crédito: a empresa financia o imposto <em style="font-family:var(--display);color:var(--accent)">por até ~45 dias.</em></h2>
+  <div class="painel" style="margin-top:24px;padding:26px 36px">
+    <svg viewBox="0 0 1640 252" style="width:100%" role="img" aria-label="Linha do tempo do crédito de janeiro a fevereiro">
+      <!-- meses -->
+      <text x="400" y="30" text-anchor="middle" font-family="Archivo,Arial" font-size="20" font-weight="800" letter-spacing="4" fill="#5C6B61">JANEIRO</text>
+      <text x="1210" y="30" text-anchor="middle" font-family="Archivo,Arial" font-size="20" font-weight="800" letter-spacing="4" fill="#5C6B61">FEVEREIRO</text>
+      <line x1="830" y1="14" x2="830" y2="210" stroke="rgba(21,36,28,.18)" stroke-width="2" stroke-dasharray="7 7"/>
+      <!-- linha do tempo -->
+      <line x1="60" y1="120" x2="1560" y2="120" stroke="rgba(21,36,28,.3)" stroke-width="3"/>
+      <polygon points="1578,120 1556,111 1556,129" fill="rgba(21,36,28,.4)"/>
+      <!-- nós -->
+      <circle cx="150" cy="120" r="13" fill="#2E77B8"/>
+      <text x="150" y="86" text-anchor="middle" font-family="Archivo,Arial" font-size="26" font-weight="900" fill="#2E77B8">10/01</text>
+      <text x="150" y="156" text-anchor="middle" font-family="Archivo,Arial" font-size="17.5" fill="#15241C" font-weight="700">1ª parcela: R$ 6.500</text>
+      <text x="150" y="178" text-anchor="middle" font-family="Archivo,Arial" font-size="16" fill="#5C6B61">comissão + IVA saem do caixa</text>
+      <circle cx="440" cy="120" r="13" fill="#2E77B8"/>
+      <text x="440" y="86" text-anchor="middle" font-family="Archivo,Arial" font-size="26" font-weight="900" fill="#2E77B8">25/01</text>
+      <text x="440" y="156" text-anchor="middle" font-family="Archivo,Arial" font-size="17.5" fill="#15241C" font-weight="700">2ª parcela: R$ 6.500</text>
+      <text x="440" y="178" text-anchor="middle" font-family="Archivo,Arial" font-size="16" fill="#5C6B61">R$ 3.000 de imposto já desembolsados</text>
+      <circle cx="760" cy="120" r="11" fill="#15241C"/>
+      <text x="760" y="86" text-anchor="middle" font-family="Archivo,Arial" font-size="24" font-weight="900" fill="#15241C">31/01</text>
+      <text x="760" y="156" text-anchor="middle" font-family="Archivo,Arial" font-size="17.5" fill="#15241C" font-weight="700">fecha a apuração mensal</text>
+      <text x="760" y="178" text-anchor="middle" font-family="Archivo,Arial" font-size="16" fill="#5C6B61">LC 214, art. 43</text>
+      <circle cx="1060" cy="120" r="11" fill="#15241C"/>
+      <text x="1060" y="86" text-anchor="middle" font-family="Archivo,Arial" font-size="24" font-weight="900" fill="#15241C">15/02</text>
+      <text x="1060" y="156" text-anchor="middle" font-family="Archivo,Arial" font-size="17.5" fill="#15241C" font-weight="700">RFB entrega a apuração assistida</text>
+      <text x="1060" y="178" text-anchor="middle" font-family="Archivo,Arial" font-size="16" fill="#5C6B61">Dec. 12.955, art. 46, II</text>
+      <circle cx="1440" cy="120" r="15" fill="#C8921E"/>
+      <text x="1440" y="86" text-anchor="middle" font-family="Archivo,Arial" font-size="24" font-weight="900" fill="#C8921E">último dia útil/02</text>
+      <text x="1440" y="156" text-anchor="middle" font-family="Archivo,Arial" font-size="17.5" fill="#15241C" font-weight="700">paga o saldo do mês de janeiro</text>
+      <text x="1420" y="178" text-anchor="middle" font-family="Archivo,Arial" font-size="16.5" font-weight="700" fill="#C8921E">o crédito de R$ 3.000 abate AQUI</text>
+      <text x="1420" y="198" text-anchor="middle" font-family="Archivo,Arial" font-size="15" fill="#C8921E">(Dec. 12.955, art. 45)</text>
+      <!-- chave do carrego -->
+      <path d="M150 206 v14 h1290 v-14" fill="none" stroke="#C0462F" stroke-width="2.5"/>
+      <text x="795" y="246" text-anchor="middle" font-family="Archivo,Arial" font-size="19" font-weight="800" fill="#C0462F">≈ 45 dias com R$ 3.000 no fluxo — capital de giro, não custo</text>
+    </svg>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:22px;flex:1;min-height:0">
+    <div class="painel" style="padding:20px 30px;border-left:7px solid #2E77B8">
+      <p style="font-size:23px;font-weight:800;color:#2E77B8">Hoje, e o RAD como garantia</p>
+      <p class="sub" style="font-size:20.5px;margin-top:6px">Enquanto split e RAD não operam, o crédito nasce do <b>destaque na nota</b> (LC 214, art. 48). Pelo <b>RAD</b> (art. 36), se o meio de pagamento não permitir a segregação, a própria empresa pode <b>recolher o imposto no ato</b> — extingue o débito, blinda o crédito, e a sobra volta em 3 dias úteis.</p>
+    </div>
+    <div class="painel" style="padding:20px 30px;border-left:7px solid var(--accent)">
+      <p style="font-size:23px;font-weight:800;color:var(--accent)">Depois, o split payment</p>
+      <p class="sub" style="font-size:20.5px;margin-top:6px">Com o split (arts. 31–33), a segregação acontece <b>na liquidação financeira</b>: o imposto sai automaticamente em 10/01 e 25/01, com extinção imediata — o desembolso antecipado <b>deixa de ser escolha</b> e vira o padrão do sistema. O calendário acima continua valendo para o crédito.</p>
+    </div>
+  </div>
+  <p class="fonte" style="margin-top:14px">Exemplo: comissão mensal R$ 10.000 + IVA ~30% (estimativa; definitiva não fixada), paga em duas parcelas. Apuração mensal: LC 214, art. 43 · pagamento até o último dia útil do mês seguinte: Decreto 12.955/2026, arts. 44, §6º, e 45 · apuração assistida: art. 46 · RAD: LC 214, art. 36 — links em FONTES.md.</p>
+</section>
+
+<!-- 22 · SPLIT PAYMENT ======================================= -->
+<section class="slide" id="s7">
+  <h2 style="font-size:54px">Split payment: comissão sobre dinheiro que <em style="font-family:var(--display);color:var(--accent)">nunca entra</em> no seu caixa.</h2>
+  <div style="display:flex;gap:36px;margin-top:24px;flex:1;min-height:0">
+
+    <!-- bolo -->
+    <div class="painel" style="width:46%;flex:none;display:flex;flex-direction:column;padding:26px 32px">
+      <p style="font-size:25px;font-weight:700">O bolo da nota — e a fatia que o fisco leva no ato</p>
+      <svg viewBox="0 0 760 470" style="width:100%;flex:1;min-height:0;margin-top:6px" role="img" aria-label="Pizza de R$ 130 com fatia de R$ 30 retida pelo fisco; a comissão incide sobre o bolo inteiro">
+        <circle cx="210" cy="245" r="185" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="10 8"/>
+        <path d="M 210,245 L 320.2,331.4 A 140,140 0 1 1 309,146 Z" fill="var(--panel-2)" stroke="var(--line)" stroke-width="2"/>
+        <path d="M 238,243 L 337,144 A 140,140 0 0 1 348.2,329.4 Z" fill="#F9E3DD" stroke="#C0462F" stroke-width="2"/>
+        <text x="160" y="240" font-size="20" fill="var(--ink)" text-anchor="middle">empresa recebe</text>
+        <text x="160" y="274" font-size="30" font-weight="800" fill="var(--ink)" text-anchor="middle" class="num">R$ 100</text>
+        <text x="372" y="88" font-size="20" fill="var(--ink)">fisco retém no ato</text>
+        <text x="372" y="120" font-size="28" font-weight="800" fill="#C0462F" class="num">R$ 30</text>
+        <text x="235" y="461" font-size="19" font-weight="800" fill="var(--accent)" text-anchor="middle">base da comissão: o bolo inteiro — R$ 130</text>
+        <g>
+          <text x="425" y="186" font-size="17" font-weight="700" fill="var(--muted)" letter-spacing=".03em">COMISSÃO PELA LEI (§4º + STJ)</text>
+          <text x="425" y="224" font-size="26" font-weight="800" fill="var(--accent)" class="num">5% × R$ 130 = R$ 6,50</text>
+          <text x="425" y="292" font-size="17" font-weight="700" fill="var(--muted)" letter-spacing=".03em">SÓ SOBRE O QUE SOBRA</text>
+          <text x="425" y="328" font-size="24" font-weight="800" fill="var(--muted)" class="num">5% × R$ 100 = R$ 5,00</text>
+          <text x="425" y="357" font-size="17" fill="var(--muted)">só com pacto expresso — e com risco</text>
+        </g>
+      </svg>
+      <p class="fonte" style="margin-top:8px">No split, os R$ 30 saem no ato do pagamento — o dinheiro não passa pelo caixa. Testes em 2027 · facultativo no B2B a partir de ago/2027 · obrigatoriedade sem data (fala-se 2028–29). A CBS vale desde 1º/01/2027, com ou sem split.</p>
+    </div>
+
+    <!-- recortes das decisões -->
+    <div style="flex:1;display:flex;flex-direction:column;gap:18px;min-height:0">
+      <div class="painel" style="padding:24px 32px;transform:rotate(-.6deg)">
+        <p style="font-size:17px;font-weight:900;letter-spacing:.1em;color:var(--muted)">STJ · 4ª TURMA · AgInt no AREsp 2.525.647/RS · 2024</p>
+        <p style="font-family:var(--display);font-size:29px;line-height:1.3;margin-top:10px">&ldquo;… é <span class="marca" style="padding:0 6px;border-radius:3px">inválida a exclusão do IPI e do ICMS</span> da base de cálculo&rdquo; da comissão.</p>
+      </div>
+      <div class="painel" style="padding:24px 32px;transform:rotate(.5deg)">
+        <p style="font-size:17px;font-weight:900;letter-spacing:.1em;color:var(--muted)">STJ · 3ª TURMA · REsp 2.034.962/RS · 2023</p>
+        <p style="font-family:var(--display);font-size:29px;line-height:1.3;margin-top:10px">O §4º é <span class="marca" style="padding:0 6px;border-radius:3px">norma cogente</span> — não se afasta por acordo nem pelo silêncio do representante.</p>
+      </div>
+      <p class="fonte">Ementas conferidas em imprensa especializada — inteiros teores relacionados na cartilha.</p>
+      <div class="painel" style="border-left:7px solid var(--risk);padding:22px 30px;margin-top:auto">
+        <p style="font-size:22px;font-weight:900;letter-spacing:.07em;color:var(--risk)">ATENÇÃO · RISCO × OPORTUNIDADE</p>
+        <p class="sub" style="font-size:22px;margin-top:8px;max-width:none"><b>Risco:</b> pagar sobre o líquido sem pacto = diferenças de 5 anos + reflexos. <b>Oportunidade:</b> base cheia pactuada com gatilho = custo efetivo sob controle e crédito integral.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 20 · HOJE: O CRÉDITO NEGADO (PIS/Cofins) ================= -->
+<section class="slide" id="s8">
+  <h2 style="font-size:56px">Hoje, a comissão é custo cheio — mas o conceito de insumo está esticando.</h2>
+  <div class="duas" style="margin-top:36px;flex:1">
+    <div class="painel" style="padding:36px">
+      <div style="display:flex;gap:16px;align-items:center">
+        <svg viewBox="0 0 48 48" style="width:44px;height:44px;flex:none;color:var(--risk)" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M11 11l26 26"/></svg>
+        <p style="font-size:29px;font-weight:700;color:var(--risk)">A regra: crédito negado</p>
+      </div>
+      <table style="margin-top:14px;font-size:24px">
+        <tr><td><b>Receita</b> — SC Cosit 14/2024 e 31/2020: comissão de venda não é insumo.</td></tr>
+        <tr><td><b>STJ</b> — AgInt no AREsp 2.530.078/RS (2024): negado sem prova de essencialidade. Sem tese repetitiva: tema aberto.</td></tr>
+        <tr><td><b>CARF, maioria</b> — 5 acórdãos contra em 2024–26. Mas em ago/2024 uma glosa só se manteve <b>por voto de qualidade</b> (3×3, relatora vencida).</td></tr>
+        <tr><td><b>TRF4 e TRF3</b> — "estratégia de venda", não insumo (2020–2023).</td></tr>
+      </table>
+    </div>
+    <div class="painel" style="padding:30px 36px;border-color:rgba(200,146,30,.45)">
+      <div style="display:flex;gap:16px;align-items:center">
+        <svg viewBox="0 0 48 48" style="width:44px;height:44px;flex:none;color:var(--accent)" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 38 L20 24 L28 31 L42 12"/><path d="M42 12h-9m9 0v9"/></svg>
+        <p style="font-size:29px;font-weight:700;color:var(--accent)">As favoráveis — esparsas, mas reais</p>
+      </div>
+      <table style="margin-top:10px;font-size:22px">
+        <tr><td><b>Quem vive da venda credita a venda</b>: consórcio (Ac. 3302-006.528 e caso Honda), hotelaria (3001-000.757), garantia estendida (3401-002.213).</td></tr>
+        <tr><td><b>Netshoes (jan/2025)</b>: publicidade digital como insumo — o canal de venda é a atividade.</td></tr>
+        <tr><td><b>Indústria — a virada de 2026</b>: Ac. 3401-015.002 (28/07/2026, por maioria): comissão que <b>deflagra a produção</b> sob encomenda é insumo. Confirmado no portal do CARF.</td></tr>
+        <tr><td><b>Caso Riberball (Ribeirão Preto)</b>: sentença favorável à indústria que só chega ao mercado pelo representante — <b>de pé</b>: apelação pendente no TRF3, sem reforma até nov/2026.</td></tr>
+      </table>
+    </div>
+  </div>
+  <div style="display:flex;gap:18px;align-items:center;margin-top:22px;border-left:7px solid var(--risk);padding:10px 0 10px 24px;max-width:1640px">
+    <svg viewBox="0 0 48 48" style="width:52px;height:52px;flex:none;color:var(--risk)" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="26" r="16"/><path d="M24 16v10l7 4M17 6l-7 6M31 6l7 6"/></svg>
+    <p class="sub" style="font-size:27px;margin-top:0">A fronteira é a <b>comissão da indústria que vende por representante</b> — e <b class="marca">o relógio acaba em 31/12</b>: quem quiser discutir os últimos 5 anos decide em dezembro.</p>
+  </div>
+</section>
+
+<!-- 21 · A ÍNTEGRA DO PRECEDENTE ============================= -->
+<section class="slide" id="s8b">
+  <h2 style="font-size:50px">A virada de 2026, na íntegra.</h2>
+  <div style="flex:1;display:flex;flex-direction:column;justify-content:center;margin-top:26px">
+    <div style="background:var(--cream);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:52px 60px;box-shadow:0 14px 36px rgba(21,36,28,.12)">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:18px">
+        <p style="font-family:var(--sans);font-weight:900;font-size:44px;letter-spacing:-.02em">Acórdão CARF 3401-015.002</p>
+        <p style="font-size:21px;color:#4A5C50">3ª Seção · 4ª Câmara · 1ª Turma Ordinária</p>
+      </div>
+      <p style="font-size:20px;color:#4A5C50;margin-top:14px">Processo 16095.720264/2012-53 · Relatora Laura Baptista Borges · sessão de 28/07/2026 · publicado em 10/09/2026</p>
+      <p style="font-family:var(--sans);font-weight:700;font-size:23px;letter-spacing:.04em;margin-top:30px">PIS E COFINS. COMISSÕES DE INTERMEDIAÇÃO. PRODUÇÃO SOB ENCOMENDA. INSUMO.</p>
+      <p style="font-family:var(--display);font-size:29px;line-height:1.5;margin-top:16px">"Geram créditos as comissões pagas pela intermediação de negócios quando, em razão das peculiaridades da atividade, <span style="background:var(--marker);padding:0 6px;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone">a contratação do cliente constitui condição necessária ao início da produção</span>. Na fabricação exclusiva de equipamentos customizados, sem manutenção de estoque, a intermediação não se destina ao escoamento de produto acabado, mas <span style="background:var(--marker);padding:0 6px;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone">deflagra o projeto e a fabricação do bem</span>, qualificando-se como insumo à luz do critério da subtração."</p>
+      <p style="font-size:23px;margin-top:26px;border-top:1px solid rgba(21,36,28,.25);padding-top:20px"><b>Decisão:</b> no mérito, <b>por maioria, reverter as glosas dos créditos das comissões sobre intermediação de negócios</b> (vencida a conselheira Ana Paula Pedrosa Giglio).</p>
+    </div>
+    <p class="fonte" style="margin-top:22px">Íntegra da ementa conferida no portal oficial de acórdãos do CARF (acordaos.economia.gov.br), em 30/11/2026.</p>
+  </div>
+</section>
+
+<!-- 22 · AS TRÊS POSTURAS ==================================== -->
+<section class="slide" id="s14">
+  <h2 style="font-size:64px">Três posturas possíveis. Uma decisão por carteira.</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:34px;margin-top:36px;flex:1;min-height:0">
+    <div class="painel" style="padding:30px 34px;display:flex;flex-direction:column;border-top:8px solid #2E77B8">
+      <svg viewBox="0 0 48 48" style="width:54px;height:54px;color:#2E77B8" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 5l15 6v12c0 9-6 16-15 20C15 39 9 32 9 23V11z"/><path d="M17 24l5 5 9-10"/></svg>
+      <p style="font-size:30px;font-weight:800;margin-top:14px">Conservadora</p>
+      <p class="sub" style="font-size:23px;margin-top:10px">Base cheia, percentual atual. <b>Nada muda.</b></p>
+      <div style="margin-top:auto;padding-top:18px">
+        <p class="fonte" style="font-size:15px;letter-spacing:.1em;font-weight:800">RISCO JURÍDICO · MÍNIMO</p>
+        <div style="display:flex;gap:8px;margin-top:8px"><i style="width:34px;height:10px;border-radius:5px;background:#2E77B8"></i><i style="width:34px;height:10px;border-radius:5px;background:var(--panel-2);border:1px solid var(--line)"></i><i style="width:34px;height:10px;border-radius:5px;background:var(--panel-2);border:1px solid var(--line)"></i></div>
+        <p class="sub" style="font-size:21px;margin-top:14px"><b>Quando:</b> perfil A — a simulação mostra nota estável.</p>
+      </div>
+    </div>
+    <div class="painel" style="padding:30px 34px;display:flex;flex-direction:column;border-top:8px solid var(--accent)">
+      <svg viewBox="0 0 48 48" style="width:54px;height:54px;color:var(--accent)" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 8v30M14 40h20M10 14h28"/><path d="M13 14 8 24m5-10 5 10M35 14l-5 10m5-10 5 10"/><path d="M8 24a5 5 0 0 0 10 0M30 24a5 5 0 0 0 10 0"/></svg>
+      <p style="font-size:30px;font-weight:800;margin-top:14px">Neutralidade</p>
+      <p class="sub" style="font-size:23px;margin-top:10px">Base cheia + <b>percentual recalibrado</b> + piso semestral que garante a média (slides 13–14).</p>
+      <div style="margin-top:auto;padding-top:18px">
+        <p class="fonte" style="font-size:15px;letter-spacing:.1em;font-weight:800">RISCO JURÍDICO · BAIXO</p>
+        <div style="display:flex;gap:8px;margin-top:8px"><i style="width:34px;height:10px;border-radius:5px;background:var(--accent)"></i><i style="width:34px;height:10px;border-radius:5px;background:var(--accent)"></i><i style="width:34px;height:10px;border-radius:5px;background:var(--panel-2);border:1px solid var(--line)"></i></div>
+        <p class="sub" style="font-size:21px;margin-top:14px"><b>Quando:</b> perfil B, contratos vigentes — neutralizar sem reduzir o ganho do representante.</p>
+      </div>
+    </div>
+    <div class="painel" style="padding:30px 34px;display:flex;flex-direction:column;border-top:8px solid var(--risk)">
+      <svg viewBox="0 0 48 48" style="width:54px;height:54px;color:var(--risk)" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 42V8"/><path d="M12 10h24l-6 8 6 8H12"/></svg>
+      <p style="font-size:30px;font-weight:800;margin-top:14px">Tese</p>
+      <p class="sub" style="font-size:23px;margin-top:10px">Cláusula expressa excluindo IBS/CBS liquidados por split — <b>hoje, não recomendável</b> (slide 10).</p>
+      <div style="margin-top:auto;padding-top:18px">
+        <p class="fonte" style="font-size:15px;letter-spacing:.1em;font-weight:800">RISCO JURÍDICO · MÉDIO-ALTO HOJE</p>
+        <div style="display:flex;gap:8px;margin-top:8px"><i style="width:34px;height:10px;border-radius:5px;background:var(--risk)"></i><i style="width:34px;height:10px;border-radius:5px;background:var(--risk)"></i><i style="width:34px;height:10px;border-radius:5px;background:var(--risk)"></i></div>
+        <p class="sub" style="font-size:21px;margin-top:14px"><b>Quando:</b> contratos novos, perfil B, apetite para sustentar em juízo.</p>
+      </div>
+    </div>
+  </div>
+  <p class="sub" style="margin-top:26px">Documente o racional. <b>Decisão consciente é defesa.</b></p>
+</section>
+
+<!-- 23 · OS OUTROS NOVE TEMAS ================================ -->
+<section class="slide" id="s16">
+  <h2 style="font-size:56px">Checklist do contrato: <em style="font-family:var(--display);font-style:italic;color:var(--accent)">já que vai abrir, arrume a casa inteira.</em></h2>
+  <div class="painel" style="margin-top:30px;flex:1;padding:40px 52px;display:grid;grid-template-columns:1fr 1fr;gap:26px 64px;align-content:center">
+    <div style="display:flex;gap:18px;align-items:flex-start"><span style="flex:none;width:34px;height:34px;border:2.5px solid var(--ink);border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--accent);font-size:23px;margin-top:2px">✓</span><p style="font-size:23.5px;line-height:1.4"><b>Exclusividade de zona</b> — <span style="color:var(--muted)">omisso = presume-se exclusiva; e-commerce e key accounts geram comissão</span></p></div>
+    <div style="display:flex;gap:18px;align-items:flex-start"><span style="flex:none;width:34px;height:34px;border:2.5px solid var(--ink);border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--accent);font-size:23px;margin-top:2px">✓</span><p style="font-size:23.5px;line-height:1.4"><b>Recusa de pedidos</b> — <span style="color:var(--muted)">sem recusa escrita no prazo, a comissão é devida (art. 33)</span></p></div>
+    <div style="display:flex;gap:18px;align-items:flex-start"><span style="flex:none;width:34px;height:34px;border:2.5px solid var(--ink);border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--accent);font-size:23px;margin-top:2px">✓</span><p style="font-size:23.5px;line-height:1.4"><b>Del credere</b> — <span style="color:var(--muted)">vedado descontar do representante a inadimplência do cliente (art. 43)</span></p></div>
+    <div style="display:flex;gap:18px;align-items:flex-start"><span style="flex:none;width:34px;height:34px;border:2.5px solid var(--ink);border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--accent);font-size:23px;margin-top:2px">✓</span><p style="font-size:23.5px;line-height:1.4"><b>1/12 + aviso prévio</b> — <span style="color:var(--muted)">se a base inflar com o IVA, a indenização infla junto — provisione</span></p></div>
+    <div style="display:flex;gap:18px;align-items:flex-start"><span style="flex:none;width:34px;height:34px;border:2.5px solid var(--ink);border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--accent);font-size:23px;margin-top:2px">✓</span><p style="font-size:23.5px;line-height:1.4"><b>Prescrição de 5 anos</b> — <span style="color:var(--muted)">diferenças se acumulam em silêncio, mês a mês</span></p></div>
+    <div style="display:flex;gap:18px;align-items:flex-start"><span style="flex:none;width:34px;height:34px;border:2.5px solid var(--ink);border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--accent);font-size:23px;margin-top:2px">✓</span><p style="font-size:23.5px;line-height:1.4"><b>Pejotização</b> — <span style="color:var(--muted)">metas rígidas + controle = risco trabalhista; preserve autonomia real</span></p></div>
+    <div style="display:flex;gap:18px;align-items:flex-start"><span style="flex:none;width:34px;height:34px;border:2.5px solid var(--ink);border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--accent);font-size:23px;margin-top:2px">✓</span><p style="font-size:23.5px;line-height:1.4"><b>Registro no CORE</b> — <span style="color:var(--muted)">verifique todos — a falta muda o enquadramento da relação</span></p></div>
+    <div style="display:flex;gap:18px;align-items:flex-start"><span style="flex:none;width:34px;height:34px;border:2.5px solid var(--ink);border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--accent);font-size:23px;margin-top:2px">✓</span><p style="font-size:23.5px;line-height:1.4"><b>Dados e compliance</b> — <span style="color:var(--muted)">de quem é a carteira? LGPD e Lei Anticorrupção na cláusula</span></p></div>
+    <div style="display:flex;gap:18px;align-items:flex-start;grid-column:1/3;background:#FBF0D4;border:1.5px solid rgba(200,146,30,.45);border-radius:12px;padding:18px 22px"><span style="flex:none;width:34px;height:34px;border:2.5px solid var(--accent);border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--accent);font-size:23px;margin-top:2px">✓</span><p style="font-size:23.5px;line-height:1.4"><b style="color:var(--accent)">Regime tributário do representante</b> — <span style="color:var(--ink)">o critério novo: define o crédito, precisa constar da nota — e agora entra na negociação de todo contrato</span></p></div>
+  </div>
+</section>
+
+<!-- 24 · PLANO DE AÇÃO ======================================= -->
+<section class="slide" id="s17">
+  <h2 style="font-size:58px">Checklist dos contratos: <em style="font-family:var(--display);font-style:italic;color:var(--accent)">cinco passos antes de 1º de janeiro.</em></h2>
+  <div class="painel" style="margin-top:30px;flex:1;padding:40px 56px;position:relative;display:flex;flex-direction:column;justify-content:center;gap:30px">
+    <div style="position:absolute;left:87px;top:70px;bottom:70px;width:3px;background:var(--line)"></div>
+    <div style="display:flex;gap:30px;align-items:flex-start;position:relative"><span style="flex:none;width:62px;height:62px;border-radius:50%;background:var(--accent);color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:900;font-size:34px">1</span><p class="sub" style="margin:4px 0 0;font-size:27px;max-width:none"><b>Inventário</b> — todos os contratos: base, percentual, zona, regime do representante, aditivos. <span style="color:var(--accent);font-weight:700">Entregável: planilha da carteira.</span></p></div>
+    <div style="display:flex;gap:30px;align-items:flex-start;position:relative"><span style="flex:none;width:62px;height:62px;border-radius:50%;background:#FFFFFF;border:3px solid var(--accent);color:var(--accent);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:900;font-size:34px">2</span><p class="sub" style="margin:4px 0 0;font-size:27px;max-width:none"><b>Simulação</b> — o mix real (NCM, ICMS, PIS/Cofins) por representante, de hoje a 2033. <span style="color:var(--accent);font-weight:700">Entregável: quem é perfil A, quem é perfil B.</span></p></div>
+    <div style="display:flex;gap:30px;align-items:flex-start;position:relative"><span style="flex:none;width:62px;height:62px;border-radius:50%;background:#FFFFFF;border:3px solid var(--accent);color:var(--accent);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:900;font-size:34px">3</span><p class="sub" style="margin:4px 0 0;font-size:27px;max-width:none"><b>Decisão</b> — postura por carteira, com racional documentado. <span style="color:var(--accent);font-weight:700">Entregável: ata com o porquê de cada escolha.</span></p></div>
+    <div style="display:flex;gap:30px;align-items:flex-start;position:relative"><span style="flex:none;width:62px;height:62px;border-radius:50%;background:#FFFFFF;border:3px solid var(--accent);color:var(--accent);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:900;font-size:34px">4</span><p class="sub" style="margin:4px 0 0;font-size:27px;max-width:none"><b>Contratos</b> — aditivo de neutralidade nos antigos; modelo com percentual sobre o total + gatilho nos novos; os nove temas de uma vez. <span style="color:var(--accent);font-weight:700">Entregável: minutas assinadas.</span></p></div>
+    <div style="display:flex;gap:30px;align-items:flex-start;position:relative"><span style="flex:none;width:62px;height:62px;border-radius:50%;background:#FFFFFF;border:3px solid var(--accent);color:var(--accent);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:900;font-size:34px">5</span><p class="sub" style="margin:4px 0 0;font-size:27px;max-width:none"><b>Governança</b> — demonstrativo mensal da NF-e, provisão do 1/12, monitorar liminares e a pauta do STJ. <span style="color:var(--accent);font-weight:700">Entregável: rotina mensal, não projeto único.</span></p></div>
+  </div>
+  <p class="sub" style="margin-top:22px;font-size:29px"><b class="marca">Jurídico, comercial, financeiro e contabilidade na mesma mesa — em dezembro.</b></p>
+</section>
+
+<!-- 25 · FECHAMENTO ========================================== -->
+<section class="slide" id="s18">
+  <div style="flex:1;display:flex;gap:90px;align-items:center">
+    <div style="flex:1">
+      <h2 class="manchete" style="font-size:96px">A Reforma está mexendo no seu dinheiro. <em>Nós te mostramos onde é possível evitar.</em></h2>
+      <p class="sub" style="margin-top:44px;font-size:30px">A cartilha completa — com as tabelas, os precedentes e o modelo das três posturas — está com a equipe da HMP: aponte a câmera e fale com a gente.</p>
+      <p style="margin-top:56px;font-size:34px;font-weight:800;color:var(--accent)">Proteja o fluxo de caixa.</p>
+    </div>
+    <div style="text-align:center">
+      <div style="background:var(--cream);border:1px solid var(--line);box-shadow:0 14px 36px rgba(21,36,28,.12);border-radius:18px;padding:34px">
+        <img src="qr-hmpadvocacia.svg" alt="QR code do perfil da HMP Advocacia no Instagram" style="width:330px;height:330px;display:block">
+      </div>
+      <p style="margin-top:24px;font-size:32px;font-weight:800">@hmpadvocacia</p>
+      <p class="fonte" style="margin-top:6px">HMP Advocacia · cartilha e contato</p>
+    </div>
+  </div>
+  <p class="fonte">Conteúdo informativo (Prov. 205/2021 OAB). Estimativas sujeitas à fixação de alíquotas pelo Senado. Não substitui a análise do seu caso — consulte seu advogado.</p>
+</section>
+
+  <!-- moldura -->
+  <div class="frame" id="frame">
+    <span><b>HMP Advocacia</b> · Representantes Comerciais × Reforma Tributária</span>
+    <span>Gustavo Pacher · @gustavopacher&nbsp;&nbsp;·&nbsp;&nbsp;<span class="n" id="pg"></span></span>
+  </div>
+</div>
+<div id="bar"></div>
+
+<script id="calc-js">
+(function(){
+  var $=function(q){return document.querySelector(q)};
+  var cIn=$('#cIn'),tIn=$('#tIn'),sIn=$('#sIn');
+  if(!cIn)return;
+  var fmt=function(v){return 'R$ '+Math.round(v).toLocaleString('pt-BR')};
+  var pct=function(v){return v.toFixed(1).replace('.',',')+'%'};
+  function paintTrack(el){var p=(el.value-el.min)/(el.max-el.min)*100;el.style.setProperty('--p',p+'%')}
+  function upd(){
+    var C=+cIn.value,t=+tIn.value/100,s=+sIn.value/100;
+    $('#cOut').textContent=fmt(C);$('#tOut').textContent=pct(+tIn.value);$('#sOut').textContent=pct(+sIn.value);
+    [cIn,tIn,sIn].forEach(paintTrack);
+    var MAXT=0.35, scale=function(v){return (v/(C*(1+MAXT))*100)};
+    var d={reg:{des:C*(1+t),cred:C*t,cus:C},hib:{des:C*(1+t),cred:C*t,cus:C},sim:{des:C,cred:C*s,cus:C*(1-s)}};
+    Object.keys(d).forEach(function(k){
+      var g=document.querySelector('.grp[data-k="'+k+'"]'),o=d[k];
+      var des=g.querySelector('.b-des'),cus=g.querySelector('.b-cus');
+      des.querySelector('i').style.height=scale(o.des)+'%';
+      cus.querySelector('i').style.height=scale(o.cus)+'%';
+      des.querySelector('.v').textContent=fmt(o.des);des.querySelector('.v').style.bottom=scale(o.des)+'%';
+      cus.querySelector('.v').textContent=fmt(o.cus);cus.querySelector('.v').style.bottom=scale(o.cus)+'%';
+    });
+    $('#refLine').style.bottom=scale(C)+'%';
+    $('#credReg').textContent='crédito '+fmt(d.reg.cred);
+    $('#credHib').textContent='crédito '+fmt(d.hib.cred);
+    $('#credSim').textContent='crédito '+fmt(d.sim.cred);
+    $('#cusReg').textContent=fmt(d.reg.cus);$('#cusHib').textContent=fmt(d.hib.cus);$('#cusSim').textContent=fmt(d.sim.cus);
+    var gap=d.reg.cus-d.sim.cus, parado=d.reg.cred;
+    $('#insight').innerHTML='O Simples puro custa <b>'+fmt(gap)+' a menos</b> na conta final — mas sem destaque não há crédito, e no regime regular o caixa carrega <b>'+fmt(parado)+'</b> até a apuração. <b class="marca">O mais barato no desembolso não é sempre o mais barato na conta</b> — e a resposta muda por representante, não por atacado.';
+  }
+  ['input','change'].forEach(function(ev){[cIn,tIn,sIn].forEach(function(el){el.addEventListener(ev,upd)})});
+  document.querySelectorAll('.chip').forEach(function(b){
+    b.addEventListener('click',function(){
+      tIn.value=b.dataset.t;upd();
+      document.querySelectorAll('.chip').forEach(function(x){x.classList.toggle('on',x===b)});
+    });
+  });
+  upd();
+})();
+</script>
+
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide')),i=0,N=slides.length;
+  function fit(){var z=Math.min(innerWidth/1920,innerHeight/1080);
+    document.getElementById('stage').style.setProperty('--zoom',z)}
+  function go(n,push){
+    i=Math.max(0,Math.min(N-1,n));
+    slides.forEach(function(s,k){s.classList.toggle('on',k===i)});
+    document.getElementById('pg').textContent=(i+1)+' / '+N;
+    document.getElementById('bar').style.width=((i+1)/N*100)+'%';
+    if(push!==false){try{history.replaceState(null,'','#'+(i+1))}catch(e){}}
+  }
+  function fromHash(){var n=parseInt((location.hash||'').replace('#',''),10);
+    go(isNaN(n)?0:n-1,false)}
+  addEventListener('resize',fit);
+  addEventListener('hashchange',fromHash);
+  addEventListener('keydown',function(e){
+    if(document.activeElement&&/^(INPUT|BUTTON|SELECT|TEXTAREA)$/.test(document.activeElement.tagName)){if(e.key==='Escape')document.activeElement.blur();return;}
+    if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown')go(i+1);
+    else if(e.key==='ArrowLeft'||e.key==='PageUp')go(i-1);
+    else if(e.key==='Home')go(0);
+    else if(e.key==='End')go(N-1);
+    else if(e.key==='f'||e.key==='F'){
+      var d=document.documentElement;
+      if(document.fullscreenElement){document.exitFullscreen&&document.exitFullscreen()}
+      else if(d.requestFullscreen){d.requestFullscreen().catch(function(){})}
+    }
+  });
+  addEventListener('click',function(e){
+    if(e.target.closest('a,input,button,.ui'))return;
+    (e.clientX>innerWidth/3)?go(i+1):go(i-1);
+  });
+  fit();fromHash();
+})();
+</script>
+</body>
+</html>
